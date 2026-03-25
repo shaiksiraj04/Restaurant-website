@@ -1,0 +1,1784 @@
+<!doctype html>
+<html lang="en" class="h-full">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mayura Gardenia - Authentic South Indian Cuisine</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="/_sdk/element_sdk.js"></script>
+  <script src="/_sdk/data_sdk.js"></script>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&amp;family=Poppins:wght@300;400;500;600&amp;display=swap"
+    rel="stylesheet">
+  <style>
+    :root {
+      --color-gold: #D4A853;
+      --color-dark: #1A1A1A;
+      --color-cream: #FDF8F3;
+      --color-burgundy: #8B2635;
+      --color-text: #2D2D2D;
+    }
+
+    html,
+    body {
+      height: 100%;
+      margin: 0;
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+    }
+
+    .font-display {
+      font-family: 'Playfair Display', serif;
+    }
+
+    .gradient-gold {
+      background: linear-gradient(135deg, #D4A853 0%, #F0D78C 50%, #D4A853 100%);
+    }
+
+    .text-gold {
+      color: var(--color-gold);
+    }
+
+    .bg-dark {
+      background-color: var(--color-dark);
+    }
+
+    .bg-cream {
+      background-color: var(--color-cream);
+    }
+
+    .bg-burgundy {
+      background-color: var(--color-burgundy);
+    }
+
+    .border-gold {
+      border-color: var(--color-gold);
+    }
+
+    .hero-pattern {
+      background-image:
+        radial-gradient(circle at 20% 50%, rgba(212, 168, 83, 0.1) 0%, transparent 50%),
+        radial-gradient(circle at 80% 20%, rgba(139, 38, 53, 0.1) 0%, transparent 50%),
+        radial-gradient(circle at 40% 80%, rgba(212, 168, 83, 0.05) 0%, transparent 40%);
+    }
+
+    .menu-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+    }
+
+    .menu-card {
+      transition: all 0.3s ease;
+    }
+
+    .nav-link {
+      position: relative;
+    }
+
+    .nav-link::after {
+
+      content: '';
+      position: absolute;
+      bottom: -4px;
+      left: 0;
+      width: 0;
+      height: 2px;
+      background: var(--color-gold);
+      transition: width 0.3s ease;
+    }
+
+    .nav-link:hover::after {
+      width: 100%;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #D4A853 0%, #C49B45 100%);
+      transition: all 0.3s ease;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 30px rgba(212, 168, 83, 0.4);
+    }
+
+    .rating-star {
+      color: #FFB800;
+    }
+
+    .scroll-animate {
+      opacity: 0;
+      transform: translateY(30px);
+      animation: fadeInUp 0.6s ease forwards;
+    }
+
+    @keyframes fadeInUp {
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes float {
+
+      0%,
+      100% {
+        transform: translateY(0);
+      }
+
+      50% {
+        transform: translateY(-10px);
+      }
+    }
+
+    .float-animation {
+      animation: float 3s ease-in-out infinite;
+    }
+
+    .toast {
+      animation: slideIn 0.3s ease, slideOut 0.3s ease 2.7s forwards;
+    }
+
+    @keyframes slideIn {
+      from {
+        transform: translateX(100%);
+        opacity: 0;
+      }
+
+      to {
+        transform: translateX(0);
+        opacity: 1;
+      }
+    }
+
+    @keyframes slideOut {
+      from {
+        transform: translateX(0);
+        opacity: 1;
+      }
+
+      to {
+        transform: translateX(100%);
+        opacity: 0;
+      }
+    }
+
+    .spinner {
+      border: 2px solid transparent;
+      border-top-color: currentColor;
+      border-radius: 50%;
+      width: 16px;
+      height: 16px;
+      animation: spin 0.8s linear infinite;
+      display: inline-block;
+    }
+
+    @keyframes spin {
+      to {
+        transform: rotate(360deg);
+      }
+    }
+
+    input:focus,
+    textarea:focus,
+    select:focus {
+      outline: none;
+      border-color: var(--color-gold);
+      box-shadow: 0 0 0 3px rgba(212, 168, 83, 0.2);
+    }
+  </style>
+  <style>
+    body {
+      box-sizing: border-box;
+    }
+  </style>
+</head>
+
+<body class="h-full bg-cream">
+  <div id="app" class="h-full overflow-auto">
+    <!-- Navigation -->
+    <nav class="fixed top-0 left-0 right-0 z-50 bg-dark border-b border-gold/20">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex items-center justify-between h-16 sm:h-20">
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 sm:w-12 sm:h-12 rounded-full gradient-gold flex items-center justify-center">
+              <span class="text-dark font-bold text-lg sm:text-xl">MG</span>
+            </div>
+            <div>
+              <h1 id="nav-title" class="font-display text-white text-lg sm:text-xl font-semibold">Mayura Gardenia</h1>
+              <p class="text-gold text-xs hidden sm:block">Authentic South Indian Cuisine</p>
+            </div>
+          </div>
+          <div class="hidden md:flex items-center gap-8">
+            <a href="#home" class="nav-link text-white hover:text-gold transition-colors">Home</a> <a href="#menu"
+              class="nav-link text-white hover:text-gold transition-colors">Menu</a> <a href="#about"
+              class="nav-link text-white hover:text-gold transition-colors">About</a> <a href="#reviews"
+              class="nav-link text-white hover:text-gold transition-colors">Reviews</a> <a href="#contact"
+              class="nav-link text-white hover:text-gold transition-colors">Contact</a>
+          </div>
+
+
+          <div class="flex items-center gap-3">
+            <a href="#reservation"
+              class="btn-primary px-4 py-2 sm:px-6 sm:py-2.5 rounded-full text-dark font-semibold text-sm"> Book Now
+            </a>
+            <a href="crave.html"
+              class="btn-primary px-4 py-2 sm:px-6 sm:py-2.5 rounded-full text-dark font-semibold text-sm"> CRAVE </a>
+            <button id="mobile-menu-btn" class="md:hidden text-white p-2">
+
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+              </svg>
+          </div>
+
+        </div>
+      </div><!-- Mobile Menu -->
+      <div id="mobile-menu" class="hidden md:hidden bg-dark border-t border-gold/20">
+        <div class="px-4 py-4 space-y-3">
+          <a href="#home" class="block text-white hover:text-gold py-2">Home</a> <a href="#menu"
+            class="block text-white hover:text-gold py-2">Menu</a> <a href="#about"
+            class="block text-white hover:text-gold py-2">About</a> <a href="#reviews"
+            class="block text-white hover:text-gold py-2">Reviews</a> <a href="#contact"
+            class="block text-white hover:text-gold py-2">Contact</a>
+        </div>
+      </div>
+    </nav><!-- Hero Section -->
+    <section id="home" class="relative min-h-screen bg-dark hero-pattern flex items-center pt-20">
+      <div class="absolute inset-0 overflow-hidden">
+        <div class="absolute top-20 left-10 w-32 h-32 bg-gold/5 rounded-full blur-3xl"></div>
+        <div class="absolute bottom-20 right-10 w-48 h-48 bg-burgundy/10 rounded-full blur-3xl"></div>
+      </div>
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-20 relative z-10">
+        <div class="grid lg:grid-cols-2 gap-12 items-center">
+          <div class="scroll-animate" style="animation-delay: 0.1s;">
+            <div class="inline-flex items-center gap-2 bg-gold/10 px-4 py-2 rounded-full mb-6">
+              <span class="rating-star">★★★★</span> <span class="text-gold text-sm font-medium">4.0 Rating • 7,098+
+                Reviews</span>
+            </div>
+            <h2 id="hero-title"
+              class="font-display text-4xl sm:text-5xl lg:text-6xl text-white font-bold leading-tight mb-6">Experience
+              the <span class="text-gold">Authentic</span> Flavors of South India</h2>
+            <p id="hero-tagline" class="text-gray-300 text-lg sm:text-xl mb-8 leading-relaxed">Where tradition meets
+              taste. Savor our legendary biryanis, aromatic curries, and time-honored recipes passed down through
+              generations.</p>
+            <div class="flex flex-wrap gap-4">
+              <a href="#menu" class="btn-primary px-8 py-3 rounded-full text-dark font-semibold text-lg"> Explore Menu
+              </a> <a href="tel:+919393080555"
+                class="border-2 border-gold text-gold px-8 py-3 rounded-full font-semibold hover:bg-gold hover:text-dark transition-all">
+                📞 Call Now </a>
+            </div>
+            <div class="flex flex-wrap items-center gap-6 mt-10 pt-8 border-t border-white/10">
+              <div class="text-center">
+                <p class="text-gold text-3xl font-bold">15+</p>
+                <p class="text-gray-400 text-sm">Years of Excellence</p>
+              </div>
+              <div class="w-px h-12 bg-white/20"></div>
+              <div class="text-center">
+                <p class="text-gold text-3xl font-bold">50+</p>
+                <p class="text-gray-400 text-sm">Signature Dishes</p>
+              </div>
+              <div class="w-px h-12 bg-white/20"></div>
+              <div class="text-center">
+                <p class="text-gold text-3xl font-bold">10K+</p>
+                <p class="text-gray-400 text-sm">Happy Customers</p>
+              </div>
+            </div>
+          </div>
+          <div class="scroll-animate float-animation" style="animation-delay: 0.3s;">
+            <div class="relative">
+              <div class="absolute -inset-4 bg-gradient-to-r from-gold/20 to-burgundy/20 rounded-full blur-2xl"></div>
+              <div class="relative bg-gradient-to-br from-gold/10 to-burgundy/10 rounded-3xl p-8 border border-gold/20">
+                <svg viewbox="0 0 400 400" class="w-full h-auto">
+                  <defs>
+                    <lineargradient id="biryaniGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                      <stop offset="0%" style="stop-color:#D4A853" />
+                      <stop offset="100%" style="stop-color:#8B2635" />
+                    </lineargradient>
+                  </defs> <!-- Decorative plate -->
+                  <ellipse cx="200" cy="320" rx="150" ry="30" fill="#2D2D2D" opacity="0.3" />
+                  <ellipse cx="200" cy="200" rx="140" ry="140" fill="#1A1A1A" stroke="url(#biryaniGrad)"
+                    stroke-width="4" />
+                  <ellipse cx="200" cy="200" rx="120" ry="120" fill="#2D2D2D" /> <!-- Rice mound -->
+                  <ellipse cx="200" cy="190" rx="90" ry="60" fill="#F5E6D3" />
+                  <ellipse cx="200" cy="175" rx="70" ry="45" fill="#FFEFD5" /> <!-- Spices and garnish -->
+                  <circle cx="160" cy="170" r="8" fill="#8B2635" />
+                  <circle cx="240" cy="180" r="6" fill="#228B22" />
+                  <circle cx="180" cy="200" r="5" fill="#D4A853" />
+                  <circle cx="220" cy="165" r="7" fill="#FF6347" />
+                  <circle cx="200" cy="190" r="4" fill="#8B4513" /> <!-- Steam -->
+                  <path d="M170 120 Q175 100 170 80" stroke="#FFF" stroke-width="2" fill="none" opacity="0.5" />
+                  <path d="M200 110 Q205 85 200 60" stroke="#FFF" stroke-width="2" fill="none" opacity="0.6" />
+                  <path d="M230 120 Q225 95 230 70" stroke="#FFF" stroke-width="2" fill="none" opacity="0.5" />
+                  <!-- Decorative text --> <text x="200" y="370" text-anchor="middle" fill="#D4A853"
+                    font-family="Playfair Display" font-size="24" font-style="italic">
+                    Signature Biryani
+                  </text>
+                </svg>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section><!-- Services Bar -->
+    <section class="bg-burgundy py-6">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-wrap justify-center gap-8 text-white">
+          <div class="flex items-center gap-2">
+            <span class="text-2xl">🍽️</span> <span class="font-medium">Dine-in</span>
+          </div>
+          <div class="flex items-center gap-2">
+            <span class="text-2xl">🚗</span> <span class="font-medium">Drive-through</span>
+          </div>
+          <div class="flex items-center gap-2">
+            <span class="text-2xl">📦</span> <span class="font-medium">No-contact Delivery</span>
+          </div>
+          <div class="flex items-center gap-2">
+            <span class="text-2xl">🛒</span> <span class="font-medium">Order Online</span>
+          </div>
+        </div>
+      </div>
+      <!-- Menu Section -->
+      <section id="menu" class="py-16 sm:py-24 bg-cream">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+          <div class="text-center mb-12 scroll-animate">
+            <span class="text-gold font-medium uppercase tracking-wider">Our Specialties</span>
+            <h3 class="font-display text-3xl sm:text-4xl lg:text-5xl text-dark font-bold mt-2">Popular Dishes</h3>
+            <p class="text-gray-600 mt-4 max-w-2xl mx-auto">
+              Handcrafted with love, our signature dishes bring the authentic taste of South India to your table
+            </p>
+          </div>
+
+          <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">
+
+            <!-- ===== FIRST 9 ITEMS ===== -->
+
+            <!-- 1 -->
+            <div class="menu-card bg-white rounded-2xl overflow-hidden shadow-lg">
+              <div class="h-48 flex items-center justify-center text-7xl">🍚</div>
+              <div class="p-6">
+                <h4 class="font-display text-xl font-semibold text-dark">Special Mayura Gardenia Biryani</h4>
+                <p class="text-gray-500 text-sm mt-2">Signature house biryani with rich spices.</p>
+                <div class="flex justify-between mt-4">
+                  <span class="text-gold font-bold text-lg">₹620</span>
+                  <button
+                    class="cart-btn bg-dark hover:bg-gold hover:text-dark text-white px-4 py-2 rounded-full text-sm transition-colors">🛒
+                    Add to Cart</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- 2 -->
+            <div class="menu-card bg-white rounded-2xl overflow-hidden shadow-lg">
+              <div class="h-48 flex items-center justify-center text-7xl">🍚</div>
+              <div class="p-6">
+                <h4 class="font-display text-xl font-semibold text-dark">Mutton Dum Biryani</h4>
+                <p class="text-gray-500 text-sm mt-2">Slow cooked dum style biryani.</p>
+                <div class="flex justify-between mt-4">
+                  <span class="text-gold font-bold text-lg">₹540</span>
+                  <button
+                    class="cart-btn bg-dark hover:bg-gold hover:text-dark text-white px-4 py-2 rounded-full text-sm transition-colors">🛒
+                    Add to Cart</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- 3 -->
+            <div class="menu-card bg-white rounded-2xl overflow-hidden shadow-lg">
+              <div class="h-48 flex items-center justify-center text-7xl">🍗</div>
+              <div class="p-6">
+                <h4 class="font-display text-xl font-semibold text-dark">Chicken Dum Biryani</h4>
+                <p class="text-gray-500 text-sm mt-2">Traditional dum cooked chicken biryani.</p>
+                <div class="flex justify-between mt-4">
+                  <span class="text-gold font-bold text-lg">₹440</span>
+                  <button
+                    class="cart-btn bg-dark hover:bg-gold hover:text-dark text-white px-4 py-2 rounded-full text-sm transition-colors">🛒
+                    Add to Cart</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- 4 -->
+            <div class="menu-card bg-white rounded-2xl overflow-hidden shadow-lg">
+              <div class="h-48 flex items-center justify-center text-7xl">🍗</div>
+              <div class="p-6">
+                <h4 class="font-display text-xl font-semibold text-dark">Chicken 65</h4>
+                <p class="text-gray-500 text-sm mt-2">Crispy spicy chicken starter.</p>
+                <div class="flex justify-between mt-4">
+                  <span class="text-gold font-bold text-lg">₹435</span>
+                  <button
+                    class="cart-btn bg-dark hover:bg-gold hover:text-dark text-white px-4 py-2 rounded-full text-sm transition-colors">🛒
+                    Add to Cart</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- 5 -->
+            <div class="menu-card bg-white rounded-2xl overflow-hidden shadow-lg">
+              <div class="h-48 flex items-center justify-center text-7xl">🍖</div>
+              <div class="p-6">
+                <h4 class="font-display text-xl font-semibold text-dark">Mutton Fry</h4>
+                <p class="text-gray-500 text-sm mt-2">Andhra style spicy mutton fry.</p>
+                <div class="flex justify-between mt-4">
+                  <span class="text-gold font-bold text-lg">₹480</span>
+                  <button
+                    class="cart-btn bg-dark hover:bg-gold hover:text-dark text-white px-4 py-2 rounded-full text-sm transition-colors">🛒
+                    Add to Cart</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- 6 -->
+            <div class="menu-card bg-white rounded-2xl overflow-hidden shadow-lg">
+              <div class="h-48 flex items-center justify-center text-7xl">🍤</div>
+              <div class="p-6">
+                <h4 class="font-display text-xl font-semibold text-dark">Prawns 65</h4>
+                <p class="text-gray-500 text-sm mt-2">Crispy prawn starter.</p>
+                <div class="flex justify-between mt-4">
+                  <span class="text-gold font-bold text-lg">₹445</span>
+                  <button
+                    class="cart-btn bg-dark hover:bg-gold hover:text-dark text-white px-4 py-2 rounded-full text-sm transition-colors">🛒
+                    Add to Cart</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- 7 -->
+            <div class="menu-card bg-white rounded-2xl overflow-hidden shadow-lg">
+              <div class="h-48 flex items-center justify-center text-7xl">🍛</div>
+              <div class="p-6">
+                <h4 class="font-display text-xl font-semibold text-dark">Chicken Curry</h4>
+                <p class="text-gray-500 text-sm mt-2">Traditional spicy chicken curry.</p>
+                <div class="flex justify-between mt-4">
+                  <span class="text-gold font-bold text-lg">₹320</span>
+                  <button
+                    class="cart-btn bg-dark hover:bg-gold hover:text-dark text-white px-4 py-2 rounded-full text-sm transition-colors">🛒
+                    Add to Cart</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- 8 -->
+            <div class="menu-card bg-white rounded-2xl overflow-hidden shadow-lg">
+              <div class="h-48 flex items-center justify-center text-7xl">🥘</div>
+              <div class="p-6">
+                <h4 class="font-display text-xl font-semibold text-dark">Dal Tadka</h4>
+                <p class="text-gray-500 text-sm mt-2">Yellow dal with ghee tempering.</p>
+                <div class="flex justify-between mt-4">
+                  <span class="text-gold font-bold text-lg">₹180</span>
+                  <button
+                    class="cart-btn bg-dark hover:bg-gold hover:text-dark text-white px-4 py-2 rounded-full text-sm transition-colors">🛒
+                    Add to Cart</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- 9 -->
+            <div class="menu-card bg-white rounded-2xl overflow-hidden shadow-lg">
+              <div class="h-48 flex items-center justify-center text-7xl">🫓</div>
+              <div class="p-6">
+                <h4 class="font-display text-xl font-semibold text-dark">Butter Naan</h4>
+                <p class="text-gray-500 text-sm mt-2">Soft naan brushed with butter.</p>
+                <div class="flex justify-between mt-4">
+                  <span class="text-gold font-bold text-lg">₹60</span>
+                  <button
+                    class="cart-btn bg-dark hover:bg-gold hover:text-dark text-white px-4 py-2 rounded-full text-sm transition-colors">🛒
+                    Add to Cart</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- ===== HIDDEN ITEMS (24 MORE) ===== -->
+
+            <div class="menu-card hidden-item bg-white rounded-2xl shadow-lg">
+              <div class="h-48 flex items-center justify-center text-7xl">🍖</div>
+              <div class="p-6">
+                <h4 class="font-display text-xl font-semibold">Mutton Curry</h4>
+                <p class="text-gray-500 text-sm mt-2">Rich mutton gravy.</p>
+                <div class="flex justify-between mt-4">
+                  <span class="text-gold font-bold text-lg">₹420</span>
+                  <button
+                    class="cart-btn bg-dark hover:bg-gold hover:text-dark text-white px-4 py-2 rounded-full text-sm transition-colors">🛒
+                    Add to Cart</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="menu-card hidden-item bg-white rounded-2xl shadow-lg">
+              <div class="h-48 flex items-center justify-center text-7xl">🍗</div>
+              <div class="p-6">
+                <h4 class="font-display text-xl font-semibold">Chicken Tikka</h4>
+                <p class="text-gray-500 text-sm mt-2">Marinated grilled chicken.</p>
+                <div class="flex justify-between mt-4">
+                  <span class="text-gold font-bold text-lg">₹445</span>
+                  <button
+                    class="cart-btn bg-dark hover:bg-gold hover:text-dark text-white px-4 py-2 rounded-full text-sm transition-colors">🛒
+                    Add to Cart</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="menu-card hidden-item bg-white rounded-2xl shadow-lg">
+              <div class="h-48 flex items-center justify-center text-7xl">🍗</div>
+              <div class="p-6">
+                <h4 class="font-display text-xl font-semibold">Kalmi Kabab</h4>
+                <p class="text-gray-500 text-sm mt-2">Juicy chicken leg kababs.</p>
+                <div class="flex justify-between mt-4">
+                  <span class="text-gold font-bold text-lg">₹345</span>
+                  <button
+                    class="cart-btn bg-dark hover:bg-gold hover:text-dark text-white px-4 py-2 rounded-full text-sm transition-colors">🛒
+                    Add to Cart</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="menu-card hidden-item bg-white rounded-2xl shadow-lg">
+              <div class="h-48 flex items-center justify-center text-7xl">🍚</div>
+              <div class="p-6">
+                <h4 class="font-display text-xl font-semibold">Jeera Rice</h4>
+                <p class="text-gray-500 text-sm mt-2">Basmati rice with cumin.</p>
+                <div class="flex justify-between mt-4">
+                  <span class="text-gold font-bold text-lg">₹120</span>
+                  <button
+                    class="cart-btn bg-dark hover:bg-gold hover:text-dark text-white px-4 py-2 rounded-full text-sm transition-colors">🛒
+                    Add to Cart</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="menu-card hidden-item bg-white rounded-2xl shadow-lg">
+              <div class="h-48 flex items-center justify-center text-7xl">🍖</div>
+              <div class="p-6">
+                <h4 class="font-display text-xl font-semibold">Mutton Haleem</h4>
+                <p class="text-gray-500 text-sm mt-2">Traditional slow cooked haleem.</p>
+                <div class="flex justify-between mt-4">
+                  <span class="text-gold font-bold text-lg">₹260</span>
+                  <button
+                    class="cart-btn bg-dark hover:bg-gold hover:text-dark text-white px-4 py-2 rounded-full text-sm transition-colors">🛒
+                    Add to Cart</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="menu-card hidden-item bg-white rounded-2xl shadow-lg">
+              <div class="h-48 flex items-center justify-center text-7xl">🍖</div>
+              <div class="p-6">
+                <h4 class="font-display text-xl font-semibold">Chicken Haleem</h4>
+                <p class="text-gray-500 text-sm mt-2">Special ramzan style haleem.</p>
+                <div class="flex justify-between mt-4">
+                  <span class="text-gold font-bold text-lg">₹220</span>
+                  <button
+                    class="cart-btn bg-dark hover:bg-gold hover:text-dark text-white px-4 py-2 rounded-full text-sm transition-colors">🛒
+                    Add to Cart</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="menu-card hidden-item bg-white rounded-2xl shadow-lg">
+              <div class="h-48 flex items-center justify-center text-7xl">🍗</div>
+              <div class="p-6">
+                <h4 class="font-display text-xl font-semibold">Chicken Mandi</h4>
+                <p class="text-gray-500 text-sm mt-2">Arabian style mandi rice.</p>
+                <div class="flex justify-between mt-4">
+                  <span class="text-gold font-bold text-lg">₹520</span>
+                  <button
+                    class="cart-btn bg-dark hover:bg-gold hover:text-dark text-white px-4 py-2 rounded-full text-sm transition-colors">🛒
+                    Add to Cart</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="menu-card hidden-item bg-white rounded-2xl shadow-lg">
+              <div class="h-48 flex items-center justify-center text-7xl">🍖</div>
+              <div class="p-6">
+                <h4 class="font-display text-xl font-semibold">Mutton Mandi</h4>
+                <p class="text-gray-500 text-sm mt-2">Authentic Arabian mandi.</p>
+                <div class="flex justify-between mt-4">
+                  <span class="text-gold font-bold text-lg">₹640</span>
+                  <button
+                    class="cart-btn bg-dark hover:bg-gold hover:text-dark text-white px-4 py-2 rounded-full text-sm transition-colors">🛒
+                    Add to Cart</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="menu-card hidden-item bg-white rounded-2xl shadow-lg">
+              <div class="h-48 flex items-center justify-center text-7xl">🥤</div>
+              <div class="p-6">
+                <h4 class="font-display text-xl font-semibold">Mango Milkshake</h4>
+                <p class="text-gray-500 text-sm mt-2">Fresh mango shake.</p>
+                <div class="flex justify-between mt-4">
+                  <span class="text-gold font-bold text-lg">₹150</span>
+                  <button
+                    class="cart-btn bg-dark hover:bg-gold hover:text-dark text-white px-4 py-2 rounded-full text-sm transition-colors">🛒
+                    Add to Cart</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="menu-card hidden-item bg-white rounded-2xl shadow-lg">
+              <div class="h-48 flex items-center justify-center text-7xl">🍓</div>
+              <div class="p-6">
+                <h4 class="font-display text-xl font-semibold">Strawberry Milkshake</h4>
+                <p class="text-gray-500 text-sm mt-2">Creamy strawberry shake.</p>
+                <div class="flex justify-between mt-4">
+                  <span class="text-gold font-bold text-lg">₹160</span>
+                  <button
+                    class="cart-btn bg-dark hover:bg-gold hover:text-dark text-white px-4 py-2 rounded-full text-sm transition-colors">🛒
+                    Add to Cart</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="menu-card hidden-item bg-white rounded-2xl shadow-lg">
+              <div class="h-48 flex items-center justify-center text-7xl">🍫</div>
+              <div class="p-6">
+                <h4 class="font-display text-xl font-semibold">Chocolate Milkshake</h4>
+                <p class="text-gray-500 text-sm mt-2">Rich chocolate shake.</p>
+                <div class="flex justify-between mt-4">
+                  <span class="text-gold font-bold text-lg">₹170</span>
+                  <button
+                    class="cart-btn bg-dark hover:bg-gold hover:text-dark text-white px-4 py-2 rounded-full text-sm transition-colors">🛒
+                    Add to Cart</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="menu-card hidden-item bg-white rounded-2xl shadow-lg">
+              <div class="h-48 flex items-center justify-center text-7xl">🍰</div>
+              <div class="p-6">
+                <h4 class="font-display text-xl font-semibold">Chocolate Cake</h4>
+                <p class="text-gray-500 text-sm mt-2">Soft chocolate cake.</p>
+                <div class="flex justify-between mt-4">
+                  <span class="text-gold font-bold text-lg">₹220</span>
+                  <button
+                    class="cart-btn bg-dark hover:bg-gold hover:text-dark text-white px-4 py-2 rounded-full text-sm transition-colors">🛒
+                    Add to Cart</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="menu-card hidden-item bg-white rounded-2xl shadow-lg">
+              <div class="h-48 flex items-center justify-center text-7xl">🍨</div>
+              <div class="p-6">
+                <h4 class="font-display text-xl font-semibold">Vanilla Ice Cream</h4>
+                <p class="text-gray-500 text-sm mt-2">Classic vanilla scoop.</p>
+                <div class="flex justify-between mt-4">
+                  <span class="text-gold font-bold text-lg">₹90</span>
+                  <button
+                    class="cart-btn bg-dark hover:bg-gold hover:text-dark text-white px-4 py-2 rounded-full text-sm transition-colors">🛒
+                    Add to Cart</button>
+                </div>
+              </div>
+            </div>
+
+          </div>
+
+          <div class="text-center mt-12">
+            <button id="viewMoreBtn" class="btn-primary px-8 py-3 rounded-full text-dark font-semibold text-lg">
+              View More Items →
+            </button>
+          </div>
+        </div>
+      </section>
+      <style>
+        .hidden-item {
+          display: none;
+        }
+      </style>
+      <script>
+        document.getElementById("viewMoreBtn").onclick = function () {
+          document.querySelectorAll(".hidden-item").forEach(function (item) {
+            item.style.display = "block";
+          });
+          this.style.display = "none";
+        };
+      </script>
+
+      <!-- About Section -->
+      <section id="about" class="py-16 sm:py-24 bg-dark">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="grid lg:grid-cols-2 gap-12 items-center">
+            <div class="scroll-animate">
+              <span class="text-gold font-medium uppercase tracking-wider">Our Story</span>
+              <h3 id="about-title" class="font-display text-3xl sm:text-4xl lg:text-5xl text-white font-bold mt-2 mb-6">
+                A
+                Legacy of Authentic Flavors</h3>
+              <p class="text-gray-300 text-lg leading-relaxed mb-6">Nestled in the heart of Kadapa, Mayura Gardenia has
+                been serving authentic South Indian cuisine for over 15 years. Our journey began with a simple dream -
+                to
+                bring the rich culinary heritage of Andhra Pradesh to every plate.</p>
+              <p class="text-gray-400 leading-relaxed mb-8">Every dish at Mayura Gardenia tells a story. From our
+                legendary Mutton Biryani to the aromatic Chittimutyal Biryani, each recipe has been perfected over
+                generations. Our chefs use only the freshest ingredients and traditional cooking methods to deliver an
+                unforgettable dining experience.</p>
+              <div class="grid grid-cols-2 gap-6">
+                <div class="bg-white/5 rounded-xl p-4 border border-gold/20">
+                  <span class="text-3xl mb-2 block">🏆</span>
+                  <h4 class="text-gold font-semibold">Award Winning</h4>
+                  <p class="text-gray-400 text-sm">Best Restaurant in Kadapa</p>
+                </div>
+                <div class="bg-white/5 rounded-xl p-4 border border-gold/20">
+                  <span class="text-3xl mb-2 block">👨‍🍳</span>
+                  <h4 class="text-gold font-semibold">Expert Chefs</h4>
+                  <p class="text-gray-400 text-sm">20+ Years Experience</p>
+                </div>
+                <div class="bg-white/5 rounded-xl p-4 border border-gold/20">
+                  <span class="text-3xl mb-2 block">🌿</span>
+                  <h4 class="text-gold font-semibold">Fresh Ingredients</h4>
+                  <p class="text-gray-400 text-sm">Locally Sourced Daily</p>
+                </div>
+                <div class="bg-white/5 rounded-xl p-4 border border-gold/20">
+                  <span class="text-3xl mb-2 block">❤️</span>
+                  <h4 class="text-gold font-semibold">Made with Love</h4>
+                  <p class="text-gray-400 text-sm">Traditional Recipes</p>
+                </div>
+              </div>
+            </div>
+            <div class="scroll-animate" style="animation-delay: 0.2s;">
+              <div class="relative">
+                <div class="bg-gradient-to-br from-gold/20 to-burgundy/20 rounded-3xl p-8 border border-gold/30">
+                  <div class="bg-dark rounded-2xl p-6 space-y-4">
+                    <h4 class="text-gold font-display text-xl font-semibold mb-4">📍 Visit Us</h4>
+                    <p class="text-gray-300"><strong class="text-white">Address:</strong><br>
+                      Hs. No. 20/1152, opp. Nehru Park,<br>
+                      Co-operative Colony, Kadapa,<br>
+                      Andhra Pradesh 516001</p>
+                    <p class="text-gray-300"><strong class="text-white">Hours:</strong><br>
+                      Open Daily: 11:00 AM - 11:00 PM</p>
+                    <p class="text-gray-300"><strong class="text-white">Phone:</strong><br><a href="tel:+919393080555"
+                        class="text-gold hover:underline">+91 93930 80555</a></p>
+                    <div class="pt-4 border-t border-white/10">
+                      <p class="text-sm text-gray-400">📌 FRHH+4X Co-operative Colony, Kadapa</p>
+                    </div>
+                  </div>
+                </div><!-- Decorative Elements -->
+                <div class="absolute -top-4 -right-4 w-24 h-24 bg-gold/10 rounded-full blur-2xl"></div>
+                <div class="absolute -bottom-4 -left-4 w-32 h-32 bg-burgundy/10 rounded-full blur-2xl"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section><!-- Popular Times -->
+      <section class="py-12 bg-cream border-y border-gold/20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="text-center mb-8">
+            <h3 class="font-display text-2xl sm:text-3xl text-dark font-bold">Popular Times</h3>
+            <p class="text-gray-600 mt-2">Plan your visit for the best experience</p>
+          </div>
+          <div class="bg-white rounded-2xl p-6 shadow-lg max-w-3xl mx-auto">
+            <div class="flex items-center justify-between mb-4">
+              <span class="font-semibold text-dark">Thursday</span> <span
+                class="bg-green-100 text-green-700 px-3 py-1 rounded-full text-sm font-medium">🟢 Live: Moderately
+                Busy</span>
+            </div>
+            <div class="flex items-end justify-between h-32 gap-1">
+              <div class="flex-1 bg-gray-200 rounded-t" style="height: 20%;" title="6 AM"></div>
+              <div class="flex-1 bg-gray-200 rounded-t" style="height: 25%;" title="7 AM"></div>
+              <div class="flex-1 bg-gray-200 rounded-t" style="height: 30%;" title="8 AM"></div>
+              <div class="flex-1 bg-gray-200 rounded-t" style="height: 35%;" title="9 AM"></div>
+              <div class="flex-1 bg-gray-200 rounded-t" style="height: 40%;" title="10 AM"></div>
+              <div class="flex-1 bg-gold/60 rounded-t" style="height: 55%;" title="11 AM"></div>
+              <div class="flex-1 bg-gold rounded-t" style="height: 85%;" title="12 PM"></div>
+              <div class="flex-1 bg-burgundy rounded-t" style="height: 100%;" title="1 PM"></div>
+              <div class="flex-1 bg-gold rounded-t" style="height: 80%;" title="2 PM"></div>
+              <div class="flex-1 bg-gold/60 rounded-t" style="height: 50%;" title="3 PM"></div>
+              <div class="flex-1 bg-gray-200 rounded-t" style="height: 40%;" title="4 PM"></div>
+              <div class="flex-1 bg-gray-200 rounded-t" style="height: 45%;" title="5 PM"></div>
+              <div class="flex-1 bg-gold/60 rounded-t" style="height: 60%;" title="6 PM"></div>
+              <div class="flex-1 bg-gold rounded-t" style="height: 90%;" title="7 PM"></div>
+              <div class="flex-1 bg-burgundy rounded-t" style="height: 95%;" title="8 PM"></div>
+              <div class="flex-1 bg-gold rounded-t" style="height: 75%;" title="9 PM"></div>
+              <div class="flex-1 bg-gold/60 rounded-t" style="height: 45%;" title="10 PM"></div>
+            </div>
+            <div class="flex justify-between mt-2 text-xs text-gray-500">
+              <span>6a</span> <span>9a</span> <span>12p</span> <span>3p</span> <span>6p</span> <span>9p</span>
+            </div>
+            <p class="text-center text-sm text-gray-500 mt-4">💡 Best time to visit: 3 PM - 5 PM for a relaxed dining
+              experience</p>
+          </div>
+        </div>
+      </section><!-- Reviews Section -->
+      <section id="reviews" class="py-16 sm:py-24 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="text-center mb-12 scroll-animate">
+            <span class="text-gold font-medium uppercase tracking-wider">Testimonials</span>
+            <h3 class="font-display text-3xl sm:text-4xl lg:text-5xl text-dark font-bold mt-2">What Our Guests Say</h3>
+            <div class="flex items-center justify-center gap-4 mt-6">
+              <div class="flex items-center gap-1">
+                <span class="rating-star text-2xl">★★★★</span> <span class="text-gray-400 text-2xl">☆</span>
+              </div><span class="text-3xl font-bold text-dark">4.0</span> <span class="text-gray-500">(7,098
+                reviews)</span>
+            </div>
+          </div>
+          <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+            <!-- Review 1 -->
+            <div class="bg-cream rounded-2xl p-6 border border-gold/20">
+              <div class="flex items-center gap-3 mb-4">
+                <div
+                  class="w-12 h-12 bg-gradient-to-br from-gold to-burgundy rounded-full flex items-center justify-center text-white font-bold">
+                  JB
+                </div>
+                <div>
+                  <h4 class="font-semibold text-dark">Jeelani Basha Shaik</h4>
+                  <p class="text-sm text-gray-500">Local Guide • 210 reviews</p>
+                </div>
+              </div>
+              <div class="flex items-center gap-1 mb-3">
+                <span class="rating-star">★★★★★</span>
+              </div>
+              <p class="text-gray-600">"I visited Mayura Gardenia, and it's a place that's super close to my heart. The
+                ambiance is wonderful and the food quality is consistently excellent. A must-visit!"</p>
+              <p class="text-sm text-gray-400 mt-3">1 month ago</p>
+            </div><!-- Review 2 -->
+            <div class="bg-cream rounded-2xl p-6 border border-gold/20">
+              <div class="flex items-center gap-3 mb-4">
+                <div
+                  class="w-12 h-12 bg-gradient-to-br from-green-500 to-emerald-600 rounded-full flex items-center justify-center text-white font-bold">
+                  SR
+                </div>
+                <div>
+                  <h4 class="font-semibold text-dark">Srinath Reddy</h4>
+                  <p class="text-sm text-gray-500">Local Guide • 106 reviews</p>
+                </div>
+              </div>
+              <div class="flex items-center gap-1 mb-3">
+                <span class="rating-star">★★★★★</span>
+              </div>
+              <p class="text-gray-600">"Of all the restaurants in Kadapa I pick this as best for food and ambiance. I
+                love
+                the wall paintings, old photo frames, aquariums, birds in cage, mini fountains and many such special
+                attractions!"</p>
+              <p class="text-sm text-gray-400 mt-3">2 months ago</p>
+            </div><!-- Review 3 -->
+            <div class="bg-cream rounded-2xl p-6 border border-gold/20">
+              <div class="flex items-center gap-3 mb-4">
+                <div
+                  class="w-12 h-12 bg-gradient-to-br from-blue-500 to-indigo-600 rounded-full flex items-center justify-center text-white font-bold">
+                  GC
+                </div>
+                <div>
+                  <h4 class="font-semibold text-dark">Guest Customer</h4>
+                  <p class="text-sm text-gray-500">Verified Review</p>
+                </div>
+              </div>
+              <div class="flex items-center gap-1 mb-3">
+                <span class="rating-star">★★★★★</span>
+              </div>
+              <p class="text-gray-600">"Øsm chicken curry, best food variety, responsive staff 👌 Highly recommend for
+                anyone looking for authentic South Indian food in Kadapa!"</p>
+              <p class="text-sm text-gray-400 mt-3">3 months ago</p>
+            </div>
+          </div>
+          <div class="text-center mt-10">
+            <a href="#contact" class="btn-primary px-8 py-3 rounded-full text-dark font-semibold inline-block"> Write a
+              Review </a>
+          </div>
+        </div>
+      </section><!-- Reservation Section -->
+      <section id="reservation" class="py-16 sm:py-24 bg-dark hero-pattern">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="grid lg:grid-cols-2 gap-12 items-center">
+            <div class="scroll-animate">
+              <span class="text-gold font-medium uppercase tracking-wider">Reserve Your Table</span>
+              <h3 class="font-display text-3xl sm:text-4xl lg:text-5xl text-white font-bold mt-2 mb-6">Book Your Dining
+                Experience</h3>
+              <p class="text-gray-300 text-lg mb-8">Whether it's a romantic dinner, family celebration, or business
+                meeting, we're here to make it special. Reserve your table and let us create an unforgettable culinary
+                journey for you.</p>
+              <div class="space-y-4">
+                <div class="flex items-center gap-3 text-gray-300">
+                  <span class="w-10 h-10 bg-gold/20 rounded-full flex items-center justify-center text-gold">✓</span>
+                  <span>Instant confirmation</span>
+                </div>
+                <div class="flex items-center gap-3 text-gray-300">
+                  <span class="w-10 h-10 bg-gold/20 rounded-full flex items-center justify-center text-gold">✓</span>
+                  <span>Special occasion arrangements</span>
+                </div>
+                <div class="flex items-center gap-3 text-gray-300">
+                  <span class="w-10 h-10 bg-gold/20 rounded-full flex items-center justify-center text-gold">✓</span>
+                  <span>Private dining available</span>
+                </div>
+              </div>
+            </div>
+            <div class="scroll-animate" style="animation-delay: 0.2s;">
+              <form id="reservation-form" class="bg-white rounded-3xl p-6 sm:p-8 shadow-2xl">
+                <h4 class="font-display text-2xl text-dark font-semibold mb-6">Make a Reservation</h4>
+                <div class="space-y-4">
+                  <div>
+                    <label for="res-name" class="block text-sm font-medium text-gray-700 mb-1">Full Name *</label>
+                    <input type="text" id="res-name" required
+                      class="w-full px-4 py-3 rounded-xl border border-gray-300 focus:border-gold focus:ring-2 focus:ring-gold/20"
+                      placeholder="John Doe">
+                  </div>
+                  <div class="grid grid-cols-2 gap-4">
+                    <div>
+                      <label for="res-email" class="block text-sm font-medium text-gray-700 mb-1">Email *</label> <input
+                        type="email" id="res-email" required
+                        class="w-full px-4 py-3 rounded-xl border border-gray-300 focus:border-gold"
+                        placeholder="you@email.com">
+                    </div>
+                    <div>
+                      <label for="res-phone" class="block text-sm font-medium text-gray-700 mb-1">Phone *</label> <input
+                        type="tel" id="res-phone" required
+                        class="w-full px-4 py-3 rounded-xl border border-gray-300 focus:border-gold"
+                        placeholder="+91 98765 43210">
+                    </div>
+                  </div>
+                  <div class="grid grid-cols-2 gap-4">
+                    <div>
+                      <label for="res-date" class="block text-sm font-medium text-gray-700 mb-1">Date *</label> <input
+                        type="date" id="res-date" required
+                        class="w-full px-4 py-3 rounded-xl border border-gray-300 focus:border-gold">
+                    </div>
+                    <div>
+                      <label for="res-guests" class="block text-sm font-medium text-gray-700 mb-1">Guests *</label>
+                      <select id="res-guests" required
+                        class="w-full px-4 py-3 rounded-xl border border-gray-300 focus:border-gold bg-white">
+                        <option value="">Select</option>
+                        <option value="1-2">1-2 people</option>
+                        <option value="3-4">3-4 people</option>
+                        <option value="5-6">5-6 people</option>
+                        <option value="7+">7+ people</option>
+                      </select>
+                    </div>
+                  </div>
+                  <div>
+                    <label for="res-message" class="block text-sm font-medium text-gray-700 mb-1">Special
+                      Requests</label>
+                    <textarea id="res-message" rows="3"
+                      class="w-full px-4 py-3 rounded-xl border border-gray-300 focus:border-gold resize-none"
+                      placeholder="Any special requirements or occasion details..."></textarea>
+                  </div><button type="submit" id="reservation-btn"
+                    class="w-full btn-primary py-4 rounded-xl text-dark font-semibold text-lg"> <span
+                      id="reservation-btn-text">Reserve Table</span> </button>
+                </div>
+              </form>
+            </div>
+          </div>
+        </div>
+      </section><!-- Contact Section -->
+      <section id="contact" class="py-16 sm:py-24 bg-cream">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="text-center mb-12 scroll-animate">
+            <span class="text-gold font-medium uppercase tracking-wider">Get In Touch</span>
+            <h3 class="font-display text-3xl sm:text-4xl lg:text-5xl text-dark font-bold mt-2">Contact &amp; Support
+            </h3>
+            <p class="text-gray-600 mt-4 max-w-2xl mx-auto">Have questions or feedback? We'd love to hear from you!</p>
+          </div>
+          <div class="grid lg:grid-cols-3 gap-8 mb-12">
+            <div
+              class="bg-white rounded-2xl p-6 text-center shadow-lg border border-gold/10 hover:shadow-xl transition-shadow">
+              <div class="w-16 h-16 bg-gold/10 rounded-full flex items-center justify-center mx-auto mb-4">
+                <span class="text-3xl">📞</span>
+              </div>
+              <h4 class="font-display text-xl font-semibold text-dark mb-2">Call Us</h4><a href="tel:+919393080555"
+                class="text-gold font-medium text-lg hover:underline">+91 93930 80555</a>
+              <p class="text-gray-500 text-sm mt-2">Available 11 AM - 11 PM</p>
+            </div>
+            <div
+              class="bg-white rounded-2xl p-6 text-center shadow-lg border border-gold/10 hover:shadow-xl transition-shadow">
+              <div class="w-16 h-16 bg-gold/10 rounded-full flex items-center justify-center mx-auto mb-4">
+                <span class="text-3xl">📍</span>
+              </div>
+              <h4 class="font-display text-xl font-semibold text-dark mb-2">Visit Us</h4>
+              <p class="text-gray-600">Opp. Nehru Park, Co-operative Colony, Kadapa</p>
+              <p class="text-gray-500 text-sm mt-2">Andhra Pradesh 516001</p>
+            </div>
+            <div
+              class="bg-white rounded-2xl p-6 text-center shadow-lg border border-gold/10 hover:shadow-xl transition-shadow">
+              <div class="w-16 h-16 bg-gold/10 rounded-full flex items-center justify-center mx-auto mb-4">
+                <span class="text-3xl">⏰</span>
+              </div>
+              <h4 class="font-display text-xl font-semibold text-dark mb-2">Opening Hours</h4>
+              <p class="text-gray-600">Monday - Sunday</p>
+              <p class="text-gold font-medium">11:00 AM - 11:00 PM</p>
+            </div>
+          </div><!-- Feedback Form -->
+          <div class="max-w-2xl mx-auto">
+            <div class="bg-white rounded-3xl p-6 sm:p-8 shadow-xl border border-gold/10">
+              <h4 class="font-display text-2xl text-dark font-semibold mb-6 text-center">Send Us a Message</h4>
+              <form id="contact-form" class="space-y-4">
+                <div class="grid sm:grid-cols-2 gap-4">
+                  <div>
+                    <label for="contact-name" class="block text-sm font-medium text-gray-700 mb-1">Your Name *</label>
+                    <input type="text" id="contact-name" required
+                      class="w-full px-4 py-3 rounded-xl border border-gray-300 focus:border-gold">
+                  </div>
+                  <div>
+                    <label for="contact-email" class="block text-sm font-medium text-gray-700 mb-1">Email Address
+                      *</label> <input type="email" id="contact-email" required
+                      class="w-full px-4 py-3 rounded-xl border border-gray-300 focus:border-gold">
+                  </div>
+                </div>
+                <div>
+                  <label for="contact-phone" class="block text-sm font-medium text-gray-700 mb-1">Phone Number</label>
+                  <input type="tel" id="contact-phone"
+                    class="w-full px-4 py-3 rounded-xl border border-gray-300 focus:border-gold">
+                </div>
+                <div>
+                  <label for="contact-message" class="block text-sm font-medium text-gray-700 mb-1">Your Message
+                    *</label>
+                  <textarea id="contact-message" rows="4" required
+                    class="w-full px-4 py-3 rounded-xl border border-gray-300 focus:border-gold resize-none"
+                    placeholder="Share your feedback, questions, or suggestions..."></textarea>
+                </div><button type="submit" id="contact-btn"
+                  class="w-full btn-primary py-4 rounded-xl text-dark font-semibold text-lg"> <span
+                    id="contact-btn-text">Send Message</span> </button>
+              </form>
+            </div>
+          </div>
+        </div>
+      </section><!-- Footer -->
+      <footer class="bg-dark py-12 border-t border-gold/20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="grid md:grid-cols-4 gap-8 mb-8">
+            <div class="md:col-span-2">
+              <div class="flex items-center gap-3 mb-4">
+                <div class="w-12 h-12 rounded-full gradient-gold flex items-center justify-center">
+                  <span class="text-dark font-bold text-xl">MG</span>
+                </div>
+                <div>
+                  <h4 id="footer-title" class="font-display text-white text-xl font-semibold">Mayura Gardenia</h4>
+                  <p class="text-gold text-sm">Authentic South Indian Cuisine</p>
+                </div>
+              </div>
+              <p class="text-gray-400 max-w-md">Experience the authentic flavors of South India at Mayura Gardenia. A
+                culinary journey that celebrates tradition, taste, and togetherness.</p>
+            </div>
+            <div>
+              <h5 class="text-white font-semibold mb-4">Quick Links</h5>
+              <ul class="space-y-2">
+                <li><a href="#menu" class="text-gray-400 hover:text-gold transition-colors">Menu</a></li>
+                <li><a href="#about" class="text-gray-400 hover:text-gold transition-colors">About Us</a></li>
+                <li><a href="#reservation" class="text-gray-400 hover:text-gold transition-colors">Reservations</a></li>
+                <li><a href="#contact" class="text-gray-400 hover:text-gold transition-colors">Contact</a></li>
+              </ul>
+            </div>
+            <div>
+              <h5 class="text-white font-semibold mb-4">Connect With Us</h5>
+              <div class="flex gap-3">
+                <a href=""
+                  class="w-10 h-10 bg-white/10 rounded-full flex items-center justify-center text-white hover:bg-gold hover:text-dark transition-all">
+                  <svg class="w-5 h-5" fill="currentColor" viewbox="0 0 24 24">
+                    <path
+                      d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z" />
+                  </svg></a> <a href="https://www.instagram.com/mayuragardenia_kadapa?igsh=cmRyOXM5ajl0YzF4"
+                  class="w-10 h-10 bg-white/10 rounded-full flex items-center justify-center text-white hover:bg-gold hover:text-dark transition-all">
+                  <svg class="w-5 h-5" fill="currentColor" viewbox="0 0 24 24">
+                    <path
+                      d="M12.315 2c2.43 0 2.784.013 3.808.06 1.064.049 1.791.218 2.427.465a4.902 4.902 0 011.772 1.153 4.902 4.902 0 011.153 1.772c.247.636.416 1.363.465 2.427.048 1.067.06 1.407.06 4.123v.08c0 2.643-.012 2.987-.06 4.043-.049 1.064-.218 1.791-.465 2.427a4.902 4.902 0 01-1.153 1.772 4.902 4.902 0 01-1.772 1.153c-.636.247-1.363.416-2.427.465-1.067.048-1.407.06-4.123.06h-.08c-2.643 0-2.987-.012-4.043-.06-1.064-.049-1.791-.218-2.427-.465a4.902 4.902 0 01-1.772-1.153 4.902 4.902 0 01-1.153-1.772c-.247-.636-.416-1.363-.465-2.427-.047-1.024-.06-1.379-.06-3.808v-.63c0-2.43.013-2.784.06-3.808.049-1.064.218-1.791.465-2.427a4.902 4.902 0 011.153-1.772A4.902 4.902 0 015.45 2.525c.636-.247 1.363-.416 2.427-.465C8.901 2.013 9.256 2 11.685 2h.63zm-.081 1.802h-.468c-2.456 0-2.784.011-3.807.058-.975.045-1.504.207-1.857.344-.467.182-.8.398-1.15.748-.35.35-.566.683-.748 1.15-.137.353-.3.882-.344 1.857-.047 1.023-.058 1.351-.058 3.807v.468c0 2.456.011 2.784.058 3.807.045.975.207 1.504.344 1.857.182.466.399.8.748 1.15.35.35.683.566 1.15.748.353.137.882.3 1.857.344 1.054.048 1.37.058 4.041.058h.08c2.597 0 2.917-.01 3.96-.058.976-.045 1.505-.207 1.858-.344.466-.182.8-.398 1.15-.748.35-.35.566-.683.748-1.15.137-.353.3-.882.344-1.857.048-1.055.058-1.37.058-4.041v-.08c0-2.597-.01-2.917-.058-3.96-.045-.976-.207-1.505-.344-1.858a3.097 3.097 0 00-.748-1.15 3.098 3.098 0 00-1.15-.748c-.353-.137-.882-.3-1.857-.344-1.023-.047-1.351-.058-3.807-.058zM12 6.865a5.135 5.135 0 110 10.27 5.135 5.135 0 010-10.27zm0 1.802a3.333 3.333 0 100 6.666 3.333 3.333 0 000-6.666zm5.338-3.205a1.2 1.2 0 110 2.4 1.2 1.2 0 010-2.4z" />
+                  </svg></a> <a href="#"
+                  class="w-10 h-10 bg-white/10 rounded-full flex items-center justify-center text-white hover:bg-gold hover:text-dark transition-all">
+                  <svg class="w-5 h-5" fill="currentColor" viewbox="0 0 24 24">
+                    <path
+                      d="M8.29 20.251c7.547 0 11.675-6.253 11.675-11.675 0-.178 0-.355-.012-.53A8.348 8.348 0 0022 5.92a8.19 8.19 0 01-2.357.646 4.118 4.118 0 001.804-2.27 8.224 8.224 0 01-2.605.996 4.107 4.107 0 00-6.993 3.743 11.65 11.65 0 01-8.457-4.287 4.106 4.106 0 001.27 5.477A4.072 4.072 0 012.8 9.713v.052a4.105 4.105 0 003.292 4.022 4.095 4.095 0 01-1.853.07 4.108 4.108 0 003.834 2.85A8.233 8.233 0 012 18.407a11.616 11.616 0 006.29 1.84" />
+                  </svg></a>
+              </div>
+            </div>
+          </div>
+          <div class="border-t border-white/10 pt-8 flex flex-col sm:flex-row justify-between items-center gap-4">
+            <p class="text-gray-500 text-sm">© 2024 Mayura Gardenia. <br> All rights reserved.</p>
+            <p class="text-gray-500 text-sm">Made with ❤️ in Kadapa </p>
+            <p class="text-gray-500 text-sm">CREATED BY PSMS & GROUP <br> PEDDAPALEM SHAIK MAHAMMED SIRAJUDDIN</p>
+            <p class="text-gray-500 text-sm">CONTACT: <br> +91 73373 46425</p>
+            <p class="text-gray-500 text-sm">EMAIL: <a href="mailto:jarismohammed7@gmail.com"
+                class="text-gold hover:underline">jarismohammed7@gmail.com</a></p>
+          </div>
+        </div>
+      </footer><!-- Toast Container -->
+      <div id="toast-container" class="fixed bottom-4 right-4 z-50 space-y-2"></div>
+  </div>
+  <script>
+    // Default configuration
+    const defaultConfig = {
+      restaurant_name: 'Mayura Gardenia',
+      tagline: 'Authentic South Indian Cuisine',
+      welcome_text: 'Experience the Authentic Flavors of South India',
+      background_color: '#1A1A1A',
+      surface_color: '#FDF8F3',
+      text_color: '#2D2D2D',
+      primary_action_color: '#D4A853',
+      secondary_action_color: '#8B2635'
+    };
+
+    let currentData = [];
+    let recordCount = 0;
+
+    // Toast notification function
+    function showToast(message, type = 'success') {
+      const container = document.getElementById('toast-container');
+      const toast = document.createElement('div');
+      toast.className = `toast px-6 py-4 rounded-xl shadow-lg ${type === 'success' ? 'bg-green-600' : 'bg-red-600'} text-white font-medium`;
+      toast.textContent = message;
+      container.appendChild(toast);
+
+      setTimeout(() => {
+        toast.remove();
+      }, 3000);
+    }
+
+    // Data handler for SDK
+    const dataHandler = {
+      onDataChanged(data) {
+        currentData = data;
+        recordCount = data.length;
+      }
+    };
+
+    // Initialize SDKs
+    async function initApp() {
+      // Initialize Element SDK
+      if (window.elementSdk) {
+        window.elementSdk.init({
+          defaultConfig,
+          onConfigChange: async (config) => {
+            // Update nav title
+            const navTitle = document.getElementById('nav-title');
+            if (navTitle) navTitle.textContent = config.restaurant_name || defaultConfig.restaurant_name;
+
+            // Update hero title
+            const heroTitle = document.getElementById('hero-title');
+            if (heroTitle) {
+              heroTitle.innerHTML = `Experience the <span class="text-gold">Authentic</span> Flavors of South India`;
+            }
+
+            // Update footer title
+            const footerTitle = document.getElementById('footer-title');
+            if (footerTitle) footerTitle.textContent = config.restaurant_name || defaultConfig.restaurant_name;
+
+            // Apply colors
+            document.documentElement.style.setProperty('--color-dark', config.background_color || defaultConfig.background_color);
+            document.documentElement.style.setProperty('--color-cream', config.surface_color || defaultConfig.surface_color);
+            document.documentElement.style.setProperty('--color-text', config.text_color || defaultConfig.text_color);
+            document.documentElement.style.setProperty('--color-gold', config.primary_action_color || defaultConfig.primary_action_color);
+            document.documentElement.style.setProperty('--color-burgundy', config.secondary_action_color || defaultConfig.secondary_action_color);
+          },
+          mapToCapabilities: (config) => ({
+            recolorables: [
+              {
+                get: () => config.background_color || defaultConfig.background_color,
+                set: (value) => window.elementSdk.setConfig({ background_color: value })
+              },
+              {
+                get: () => config.surface_color || defaultConfig.surface_color,
+                set: (value) => window.elementSdk.setConfig({ surface_color: value })
+              },
+              {
+                get: () => config.text_color || defaultConfig.text_color,
+                set: (value) => window.elementSdk.setConfig({ text_color: value })
+              },
+              {
+                get: () => config.primary_action_color || defaultConfig.primary_action_color,
+                set: (value) => window.elementSdk.setConfig({ primary_action_color: value })
+              },
+              {
+                get: () => config.secondary_action_color || defaultConfig.secondary_action_color,
+                set: (value) => window.elementSdk.setConfig({ secondary_action_color: value })
+              }
+            ],
+            borderables: [],
+            fontEditable: undefined,
+            fontSizeable: undefined
+          }),
+          mapToEditPanelValues: (config) => new Map([
+            ['restaurant_name', config.restaurant_name || defaultConfig.restaurant_name],
+            ['tagline', config.tagline || defaultConfig.tagline],
+            ['welcome_text', config.welcome_text || defaultConfig.welcome_text]
+          ])
+        });
+      }
+
+      // Initialize Data SDK
+      if (window.dataSdk) {
+        const result = await window.dataSdk.init(dataHandler);
+        if (!result.isOk) {
+          console.error('Failed to initialize Data SDK');
+        }
+      }
+
+      // Setup event listeners
+      setupEventListeners();
+    }
+
+    function setupEventListeners() {
+      // Mobile menu toggle
+      const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+      const mobileMenu = document.getElementById('mobile-menu');
+
+      if (mobileMenuBtn && mobileMenu) {
+        mobileMenuBtn.addEventListener('click', () => {
+          mobileMenu.classList.toggle('hidden');
+        });
+
+        // Close mobile menu when clicking a link
+        mobileMenu.querySelectorAll('a').forEach(link => {
+          link.addEventListener('click', () => {
+            mobileMenu.classList.add('hidden');
+          });
+        });
+      }
+
+      // Reservation form → Backend API
+      const reservationForm = document.getElementById('reservation-form');
+      if (reservationForm) {
+        reservationForm.addEventListener('submit', async (e) => {
+          e.preventDefault();
+          const btn = document.getElementById('reservation-btn');
+          const btnText = document.getElementById('reservation-btn-text');
+          btn.disabled = true;
+          btnText.innerHTML = '<span class="spinner"></span> Booking...';
+
+          try {
+            const response = await fetch('http://localhost:5000/api/reservations', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({
+                name: document.getElementById('res-name').value,
+                email: document.getElementById('res-email').value,
+                phone: document.getElementById('res-phone').value,
+                date: document.getElementById('res-date').value,
+                guests: document.getElementById('res-guests').value,
+                specialRequests: document.getElementById('res-message').value || '',
+              })
+            });
+            const result = await response.json();
+            if (result.success) {
+              showToast(result.message);
+              reservationForm.reset();
+            } else {
+              showToast(result.message, 'error');
+            }
+          } catch (err) {
+            showToast('Error connecting to server. Please try again.', 'error');
+          } finally {
+            btn.disabled = false;
+            btnText.textContent = 'Reserve Table';
+          }
+        });
+      }
+
+      // Contact form → Backend API
+      const contactForm = document.getElementById('contact-form');
+      if (contactForm) {
+        contactForm.addEventListener('submit', async (e) => {
+          e.preventDefault();
+          const btn = document.getElementById('contact-btn');
+          const btnText = document.getElementById('contact-btn-text');
+          btn.disabled = true;
+          btnText.innerHTML = '<span class="spinner"></span> Sending...';
+
+          try {
+            const response = await fetch('http://localhost:5000/api/contact', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({
+                name: document.getElementById('contact-name').value,
+                email: document.getElementById('contact-email').value,
+                phone: document.getElementById('contact-phone').value || '',
+                message: document.getElementById('contact-message').value,
+              })
+            });
+            const result = await response.json();
+            if (result.success) {
+              showToast(result.message);
+              contactForm.reset();
+            } else {
+              showToast(result.message, 'error');
+            }
+          } catch (err) {
+            showToast('Error connecting to server. Please try again.', 'error');
+          } finally {
+            btn.disabled = false;
+            btnText.textContent = 'Send Message';
+          }
+        });
+      }
+
+      // Smooth scrolling for anchor links
+      document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', function (e) {
+          e.preventDefault();
+          const target = document.querySelector(this.getAttribute('href'));
+          if (target) {
+            target.scrollIntoView({
+              behavior: 'smooth',
+              block: 'start'
+            });
+          }
+        });
+      });
+
+      // Set minimum date for reservation
+      const dateInput = document.getElementById('res-date');
+      if (dateInput) {
+        const today = new Date().toISOString().split('T')[0];
+        dateInput.setAttribute('min', today);
+      }
+    }
+
+    // Initialize app
+    initApp();
+  </script>
+  <!-- ═══════════════ FLOATING CART BUTTON ═══════════════ -->
+  <button id="float-cart-btn" onclick="openCart()"
+    class="fixed bottom-6 right-6 z-40 w-16 h-16 rounded-full shadow-2xl flex items-center justify-center text-dark font-bold text-2xl transition-transform hover:scale-110"
+    style="background:linear-gradient(135deg,#D4A853,#C49B45)">
+    🛒
+    <span id="cart-badge"
+      class="hidden absolute -top-1 -right-1 w-6 h-6 bg-red-500 text-white text-xs font-bold rounded-full flex items-center justify-center">0</span>
+  </button>
+
+  <!-- ═══════════════ CART SIDEBAR ═══════════════ -->
+  <div id="cart-overlay" onclick="closeCart()" class="hidden fixed inset-0 bg-black/60 z-50 backdrop-blur-sm"></div>
+  <aside id="cart-sidebar"
+    class="fixed top-0 right-0 h-full w-full max-w-sm z-50 flex flex-col shadow-2xl translate-x-full transition-transform duration-300"
+    style="background:#1A1A1A">
+    <!-- Header -->
+    <div class="flex items-center justify-between px-6 py-5 border-b" style="border-color:rgba(212,168,83,0.3)">
+      <h2 class="font-display text-xl font-bold" style="color:#D4A853">🛒 Your Cart</h2>
+      <button onclick="closeCart()" class="text-gray-400 hover:text-white text-2xl leading-none">&times;</button>
+    </div>
+    <!-- Items -->
+    <div id="cart-items" class="flex-1 overflow-y-auto px-6 py-4 space-y-4"></div>
+    <!-- Empty state -->
+    <div id="cart-empty" class="flex-1 flex flex-col items-center justify-center text-center px-6">
+      <div class="text-6xl mb-4">🍽️</div>
+      <p class="text-gray-400 text-lg">Your cart is empty</p>
+      <p class="text-gray-600 text-sm mt-2">Add items from the menu above</p>
+    </div>
+    <!-- Summary + Checkout -->
+    <div id="cart-footer" class="hidden px-6 py-5 border-t space-y-3" style="border-color:rgba(212,168,83,0.3)">
+      <div class="flex justify-between text-gray-400 text-sm"><span>Subtotal</span><span id="cs-subtotal">₹0</span>
+      </div>
+      <div class="flex justify-between text-gray-400 text-sm"><span>Tax (5%)</span><span id="cs-tax">₹0</span></div>
+      <div class="flex justify-between font-bold text-lg" style="color:#D4A853"><span>Total</span><span
+          id="cs-total">₹0</span></div>
+      <button onclick="startCheckout()" class="w-full py-3 rounded-xl font-semibold text-dark text-lg"
+        style="background:linear-gradient(135deg,#D4A853,#C49B45)">Proceed to Checkout →</button>
+      <button onclick="closeCart()"
+        class="w-full py-2 rounded-xl text-gray-400 text-sm hover:text-white border border-gray-700">Continue
+        Shopping</button>
+    </div>
+  </aside>
+
+  <!-- ═══════════════ CHECKOUT MODAL ═══════════════ -->
+  <div id="checkout-modal"
+    class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/70 backdrop-blur-sm">
+    <div class="w-full max-w-lg rounded-2xl overflow-hidden shadow-2xl"
+      style="background:#1A1A1A;max-height:90vh;overflow-y:auto">
+
+      <!-- Step indicator -->
+      <div class="flex border-b" style="border-color:rgba(212,168,83,0.2)">
+        <div id="step-tab-1" class="flex-1 py-3 text-center text-xs font-semibold"
+          style="color:#D4A853;border-bottom:2px solid #D4A853">1. Cart</div>
+        <div id="step-tab-2" class="flex-1 py-3 text-center text-xs text-gray-500">2. Details</div>
+        <div id="step-tab-3" class="flex-1 py-3 text-center text-xs text-gray-500">3. Payment</div>
+      </div>
+
+      <!-- STEP 1: Cart Review -->
+      <div id="checkout-step-1" class="p-6">
+        <div class="flex items-center justify-between mb-4">
+          <h3 class="font-display text-xl font-bold" style="color:#D4A853">Review Order</h3>
+          <button onclick="closeCheckout()" class="text-gray-500 hover:text-white text-2xl">&times;</button>
+        </div>
+        <div id="checkout-items" class="space-y-3 mb-4 max-h-56 overflow-y-auto pr-1"></div>
+        <div class="border-t pt-4 space-y-2" style="border-color:rgba(212,168,83,0.2)">
+          <div class="flex justify-between text-gray-400 text-sm"><span>Subtotal</span><span id="co-subtotal">₹0</span>
+          </div>
+          <div class="flex justify-between text-gray-400 text-sm"><span>Tax (5%)</span><span id="co-tax">₹0</span></div>
+          <div class="flex justify-between font-bold text-lg" style="color:#D4A853"><span>Total</span><span
+              id="co-total">₹0</span></div>
+        </div>
+        <div class="flex gap-3 mt-5">
+          <button onclick="closeCheckout()" class="flex-1 py-3 rounded-xl border text-gray-400 text-sm hover:text-white"
+            style="border-color:#555">← Back</button>
+          <button onclick="goStep(2)" class="flex-1 py-3 rounded-xl font-semibold text-dark"
+            style="background:linear-gradient(135deg,#D4A853,#C49B45)">Next →</button>
+        </div>
+      </div>
+
+      <!-- STEP 2: Customer Details -->
+      <div id="checkout-step-2" class="p-6 hidden">
+        <div class="flex items-center justify-between mb-4">
+          <h3 class="font-display text-xl font-bold" style="color:#D4A853">Your Details</h3>
+          <button onclick="closeCheckout()" class="text-gray-500 hover:text-white text-2xl">&times;</button>
+        </div>
+        <div class="space-y-4">
+          <div>
+            <label class="block text-sm text-gray-400 mb-1">Full Name *</label>
+            <input id="co-name" type="text" required placeholder="John Doe"
+              class="w-full px-4 py-3 rounded-xl text-white placeholder-gray-600 border focus:outline-none focus:border-yellow-500"
+              style="background:#2a2a2a;border-color:#444">
+          </div>
+          <div>
+            <label class="block text-sm text-gray-400 mb-1">Email *</label>
+            <input id="co-email" type="email" required placeholder="you@email.com"
+              class="w-full px-4 py-3 rounded-xl text-white placeholder-gray-600 border focus:outline-none focus:border-yellow-500"
+              style="background:#2a2a2a;border-color:#444">
+          </div>
+          <div>
+            <label class="block text-sm text-gray-400 mb-1">Phone *</label>
+            <input id="co-phone" type="tel" required placeholder="+91 98765 43210"
+              class="w-full px-4 py-3 rounded-xl text-white placeholder-gray-600 border focus:outline-none focus:border-yellow-500"
+              style="background:#2a2a2a;border-color:#444">
+          </div>
+          <div>
+            <label class="block text-sm text-gray-400 mb-1">Special Notes</label>
+            <textarea id="co-notes" rows="2" placeholder="Allergies, special instructions..."
+              class="w-full px-4 py-3 rounded-xl text-white placeholder-gray-600 border focus:outline-none focus:border-yellow-500 resize-none"
+              style="background:#2a2a2a;border-color:#444"></textarea>
+          </div>
+        </div>
+        <div class="flex gap-3 mt-5">
+          <button onclick="goStep(1)" class="flex-1 py-3 rounded-xl border text-gray-400 text-sm hover:text-white"
+            style="border-color:#555">← Back</button>
+          <button onclick="goStep(3)" class="flex-1 py-3 rounded-xl font-semibold text-dark"
+            style="background:linear-gradient(135deg,#D4A853,#C49B45)">Next →</button>
+        </div>
+      </div>
+
+      <!-- STEP 3: Payment -->
+      <div id="checkout-step-3" class="p-6 hidden">
+        <div class="flex items-center justify-between mb-4">
+          <h3 class="font-display text-xl font-bold" style="color:#D4A853">Payment</h3>
+          <button onclick="closeCheckout()" class="text-gray-500 hover:text-white text-2xl">&times;</button>
+        </div>
+
+        <!-- Order summary strip -->
+        <div class="rounded-xl p-4 mb-5 border" style="background:#2a2a2a;border-color:rgba(212,168,83,0.2)">
+          <div id="payment-summary-items" class="text-gray-400 text-sm space-y-1 mb-3 max-h-24 overflow-y-auto"></div>
+          <div class="border-t pt-2 flex justify-between font-bold text-lg"
+            style="border-color:rgba(212,168,83,0.2);color:#D4A853">
+            <span>Total</span><span id="pay-total">₹0</span>
+          </div>
+        </div>
+
+        <!-- Payment methods -->
+        <p class="text-gray-400 text-sm mb-3">Select payment method:</p>
+        <div class="grid grid-cols-3 gap-3 mb-5">
+          <label class="payment-option cursor-pointer">
+            <input type="radio" name="payment" value="upi" class="sr-only">
+            <div
+              class="pay-card rounded-xl p-3 text-center border-2 border-gray-700 hover:border-yellow-500 transition-colors">
+              <div class="text-2xl mb-1">📱</div>
+              <div class="text-white text-xs font-semibold">UPI</div>
+              <div class="text-gray-500 text-xs">GPay / PhonePe</div>
+            </div>
+          </label>
+          <label class="payment-option cursor-pointer">
+            <input type="radio" name="payment" value="card" class="sr-only">
+            <div
+              class="pay-card rounded-xl p-3 text-center border-2 border-gray-700 hover:border-yellow-500 transition-colors">
+              <div class="text-2xl mb-1">💳</div>
+              <div class="text-white text-xs font-semibold">Card</div>
+              <div class="text-gray-500 text-xs">Credit / Debit</div>
+            </div>
+          </label>
+          <label class="payment-option cursor-pointer">
+            <input type="radio" name="payment" value="cash" class="sr-only" checked>
+            <div class="pay-card rounded-xl p-3 text-center border-2 border-yellow-500 transition-colors">
+              <div class="text-2xl mb-1">💵</div>
+              <div class="text-white text-xs font-semibold">Cash</div>
+              <div class="text-gray-500 text-xs">Pay at counter</div>
+            </div>
+          </label>
+        </div>
+
+        <!-- UPI QR info -->
+        <div id="upi-info" class="hidden rounded-xl p-4 mb-4 text-center border"
+          style="background:#2a2a2a;border-color:rgba(212,168,83,0.3)">
+          <p class="text-gray-400 text-sm">📱 UPI ID: <strong style="color:#D4A853">mayuragardenia@upi</strong></p>
+          <p class="text-gray-500 text-xs mt-1">Pay & show confirmation at counter</p>
+        </div>
+
+        <!-- Card info -->
+        <div id="card-info" class="hidden rounded-xl p-4 mb-4 text-center border"
+          style="background:#2a2a2a;border-color:rgba(212,168,83,0.3)">
+          <p class="text-gray-400 text-sm">💳 Card payments accepted at counter</p>
+          <p class="text-gray-500 text-xs mt-1">Visa / Mastercard / RuPay</p>
+        </div>
+
+        <div class="flex gap-3">
+          <button onclick="goStep(2)" class="flex-1 py-3 rounded-xl border text-gray-400 text-sm hover:text-white"
+            style="border-color:#555">← Back</button>
+          <button id="place-order-btn" onclick="placeOrder()"
+            class="flex-1 py-3 rounded-xl font-semibold text-dark text-lg"
+            style="background:linear-gradient(135deg,#D4A853,#C49B45)">
+            <span id="place-order-text">Place Order ✓</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- STEP 4: Success -->
+      <div id="checkout-step-4" class="p-8 text-center hidden">
+        <div class="text-6xl mb-4">🎉</div>
+        <h3 class="font-display text-2xl font-bold mb-2" style="color:#D4A853">Order Placed!</h3>
+        <p class="text-gray-400 mb-2">Order ID: <strong id="order-id-display" style="color:#D4A853">#------</strong></p>
+        <p class="text-gray-400 text-sm mb-6">A confirmation email has been sent to you. We'll prepare your order
+          shortly!</p>
+        <button onclick="closeCheckout();clearCart();" class="w-full py-3 rounded-xl font-semibold text-dark"
+          style="background:linear-gradient(135deg,#D4A853,#C49B45)">Done 🍽️</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════ CART + CHECKOUT JAVASCRIPT ═══════════════ -->
+  <script>
+    // ── Cart State ──────────────────────────────────────────────
+    let cart = JSON.parse(localStorage.getItem('mg_cart') || '[]');
+    let selectedPayment = 'cash';
+
+    function saveCart() { localStorage.setItem('mg_cart', JSON.stringify(cart)); }
+
+    // ── Add to cart (reads data from DOM) ──────────────────────
+    document.querySelectorAll('.cart-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const card = btn.closest('.menu-card');
+        const emoji = card.querySelector('.text-7xl')?.textContent?.trim() || '🍽️';
+        const name = card.querySelector('h4')?.textContent?.trim() || 'Item';
+        const priceText = card.querySelector('.text-gold')?.textContent?.trim() || '₹0';
+        const price = parseInt(priceText.replace(/[^0-9]/g, ''), 10);
+
+        const existing = cart.find(i => i.name === name);
+        if (existing) {
+          existing.quantity++;
+        } else {
+          cart.push({ name, price, emoji, quantity: 1 });
+        }
+        saveCart();
+        updateCartUI();
+        openCart();
+
+        // Flash button feedback
+        btn.textContent = '✅ Added!';
+        btn.style.background = 'linear-gradient(135deg,#22c55e,#16a34a)';
+        btn.style.color = '#fff';
+        setTimeout(() => {
+          btn.textContent = '🛒 Add to Cart';
+          btn.style.background = '';
+          btn.style.color = '';
+        }, 1000);
+      });
+    });
+
+    // ── Update all cart UI ──────────────────────────────────────
+    function updateCartUI() {
+      const total = cart.reduce((s, i) => s + i.price * i.quantity, 0);
+      const count = cart.reduce((s, i) => s + i.quantity, 0);
+      const tax = Math.round(total * 0.05);
+      const grand = total + tax;
+
+      // Badge
+      const badge = document.getElementById('cart-badge');
+      if (count > 0) {
+        badge.textContent = count;
+        badge.classList.remove('hidden');
+      } else {
+        badge.classList.add('hidden');
+      }
+
+      // Sidebar items
+      const itemsEl = document.getElementById('cart-items');
+      const emptyEl = document.getElementById('cart-empty');
+      const footerEl = document.getElementById('cart-footer');
+
+      if (cart.length === 0) {
+        itemsEl.innerHTML = '';
+        emptyEl.classList.remove('hidden');
+        footerEl.classList.add('hidden');
+      } else {
+        emptyEl.classList.add('hidden');
+        footerEl.classList.remove('hidden');
+        itemsEl.innerHTML = cart.map((item, idx) => `
+        <div class="flex items-center gap-3 rounded-xl p-3" style="background:#2a2a2a">
+          <span class="text-2xl">${item.emoji}</span>
+          <div class="flex-1 min-w-0">
+            <p class="text-white text-sm font-medium truncate">${item.name}</p>
+            <p style="color:#D4A853" class="text-sm">₹${(item.price * item.quantity).toLocaleString('en-IN')}</p>
+          </div>
+          <div class="flex items-center gap-2">
+            <button onclick="changeQty(${idx},-1)" class="w-7 h-7 rounded-full bg-gray-700 text-white hover:bg-red-600 text-sm font-bold flex items-center justify-center">−</button>
+            <span class="text-white w-5 text-center text-sm">${item.quantity}</span>
+            <button onclick="changeQty(${idx},1)" class="w-7 h-7 rounded-full bg-gray-700 text-white hover:bg-green-600 text-sm font-bold flex items-center justify-center">+</button>
+          </div>
+        </div>`).join('');
+      }
+
+      // Footer totals
+      document.getElementById('cs-subtotal').textContent = '₹' + total.toLocaleString('en-IN');
+      document.getElementById('cs-tax').textContent = '₹' + tax.toLocaleString('en-IN');
+      document.getElementById('cs-total').textContent = '₹' + grand.toLocaleString('en-IN');
+    }
+
+    function changeQty(idx, delta) {
+      cart[idx].quantity += delta;
+      if (cart[idx].quantity <= 0) cart.splice(idx, 1);
+      saveCart();
+      updateCartUI();
+    }
+
+    function clearCart() {
+      cart = [];
+      saveCart();
+      updateCartUI();
+    }
+
+    // ── Cart open/close ─────────────────────────────────────────
+    function openCart() {
+      document.getElementById('cart-overlay').classList.remove('hidden');
+      document.getElementById('cart-sidebar').style.transform = 'translateX(0)';
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeCart() {
+      document.getElementById('cart-overlay').classList.add('hidden');
+      document.getElementById('cart-sidebar').style.transform = 'translateX(100%)';
+      document.body.style.overflow = '';
+    }
+
+    // ── Checkout ────────────────────────────────────────────────
+    function startCheckout() {
+      if (cart.length === 0) return;
+      closeCart();
+      renderCheckoutStep1();
+      document.getElementById('checkout-modal').classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeCheckout() {
+      document.getElementById('checkout-modal').classList.add('hidden');
+      document.body.style.overflow = '';
+    }
+
+    function goStep(n) {
+      if (n === 2) {
+        // Validate nothing needed for step 1
+      }
+      if (n === 3) {
+        const name = document.getElementById('co-name').value.trim();
+        const email = document.getElementById('co-email').value.trim();
+        const phone = document.getElementById('co-phone').value.trim();
+        if (!name) { showToast('Please enter your name', 'error'); return; }
+        if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { showToast('Please enter a valid email', 'error'); return; }
+        if (!phone || phone.replace(/\D/g, '').length < 10) { showToast('Please enter a valid phone number', 'error'); return; }
+        renderPaymentSummary();
+      }
+
+      [1, 2, 3, 4].forEach(i => {
+        document.getElementById(`checkout-step-${i}`)?.classList.add('hidden');
+        const tab = document.getElementById(`step-tab-${i}`);
+        if (tab) {
+          tab.style.color = i === n ? '#D4A853' : '#6b7280';
+          tab.style.borderBottom = i === n ? '2px solid #D4A853' : 'none';
+        }
+      });
+      document.getElementById(`checkout-step-${n}`)?.classList.remove('hidden');
+    }
+
+    function renderCheckoutStep1() {
+      const subtotal = cart.reduce((s, i) => s + i.price * i.quantity, 0);
+      const tax = Math.round(subtotal * 0.05);
+      const grand = subtotal + tax;
+
+      document.getElementById('checkout-items').innerHTML = cart.map(i => `
+      <div class="flex items-center gap-3 rounded-lg p-3" style="background:#2a2a2a">
+        <span class="text-xl">${i.emoji}</span>
+        <div class="flex-1">
+          <p class="text-white text-sm">${i.name} × ${i.quantity}</p>
+        </div>
+        <p style="color:#D4A853" class="text-sm font-semibold">₹${(i.price * i.quantity).toLocaleString('en-IN')}</p>
+      </div>`).join('');
+
+      document.getElementById('co-subtotal').textContent = '₹' + subtotal.toLocaleString('en-IN');
+      document.getElementById('co-tax').textContent = '₹' + tax.toLocaleString('en-IN');
+      document.getElementById('co-total').textContent = '₹' + grand.toLocaleString('en-IN');
+      document.getElementById('pay-total').textContent = '₹' + grand.toLocaleString('en-IN');
+
+      goStep(1);
+    }
+
+    function renderPaymentSummary() {
+      const subtotal = cart.reduce((s, i) => s + i.price * i.quantity, 0);
+      const tax = Math.round(subtotal * 0.05);
+      const grand = subtotal + tax;
+      document.getElementById('pay-total').textContent = '₹' + grand.toLocaleString('en-IN');
+      document.getElementById('payment-summary-items').innerHTML = cart.map(i =>
+        `<div class="flex justify-between"><span>${i.emoji} ${i.name} ×${i.quantity}</span><span style="color:#D4A853">₹${(i.price * i.quantity).toLocaleString('en-IN')}</span></div>`
+      ).join('');
+    }
+
+    // Payment method selection
+    document.querySelectorAll('input[name="payment"]').forEach(radio => {
+      radio.addEventListener('change', () => {
+        selectedPayment = radio.value;
+        document.querySelectorAll('.pay-card').forEach(c => {
+          c.style.borderColor = '#374151';
+        });
+        radio.closest('label').querySelector('.pay-card').style.borderColor = '#D4A853';
+        document.getElementById('upi-info').classList.add('hidden');
+        document.getElementById('card-info').classList.add('hidden');
+        if (selectedPayment === 'upi') document.getElementById('upi-info').classList.remove('hidden');
+        if (selectedPayment === 'card') document.getElementById('card-info').classList.remove('hidden');
+      });
+    });
+
+    // ── Place Order ─────────────────────────────────────────────
+    async function placeOrder() {
+      const name = document.getElementById('co-name').value.trim();
+      const email = document.getElementById('co-email').value.trim();
+      const phone = document.getElementById('co-phone').value.trim();
+      const notes = document.getElementById('co-notes').value.trim();
+      const subtotal = cart.reduce((s, i) => s + i.price * i.quantity, 0);
+      const tax = Math.round(subtotal * 0.05);
+      const total = subtotal + tax;
+
+      const btnText = document.getElementById('place-order-text');
+      document.getElementById('place-order-btn').disabled = true;
+      btnText.innerHTML = '<span class="spinner"></span> Placing Order...';
+
+      try {
+        const response = await fetch('http://localhost:5000/api/orders', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            customerName: name,
+            customerEmail: email,
+            customerPhone: phone,
+            items: cart,
+            subtotal,
+            tax,
+            total,
+            paymentMethod: selectedPayment,
+            notes,
+          })
+        });
+
+        const result = await response.json();
+        if (result.success) {
+          document.getElementById('order-id-display').textContent = '#' + result.orderNumber;
+          goStep(4);
+          document.getElementById('step-tab-1').parentElement.style.display = 'none';
+          clearCart();
+        } else {
+          showToast(result.message, 'error');
+          document.getElementById('place-order-btn').disabled = false;
+          btnText.textContent = 'Place Order ✓';
+        }
+      } catch (err) {
+        showToast('Error connecting to server. Please try again.', 'error');
+        document.getElementById('place-order-btn').disabled = false;
+        btnText.textContent = 'Place Order ✓';
+      }
+    }
+
+    // Initialize cart on page load
+    updateCartUI();
+  </script>
+
+  <script>(function () { function c() { var b = a.contentDocument || a.contentWindow.document; if (b) { var d = b.createElement('script'); d.innerHTML = "window.__CF$cv$params={r:'9db18d6642e37f06',t:'MTc3MzMwNTQzNy4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);"; b.getElementsByTagName('head')[0].appendChild(d) } } if (document.body) { var a = document.createElement('iframe'); a.height = 1; a.width = 1; a.style.position = 'absolute'; a.style.top = 0; a.style.left = 0; a.style.border = 'none'; a.style.visibility = 'hidden'; document.body.appendChild(a); if ('loading' !== document.readyState) c(); else if (window.addEventListener) document.addEventListener('DOMContentLoaded', c); else { var e = document.onreadystatechange || function () { }; document.onreadystatechange = function (b) { e(b); 'loading' !== document.readyState && (document.onreadystatechange = e, c()) } } } })();</script>
+</body>
+
+</html>

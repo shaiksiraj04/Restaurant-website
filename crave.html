@@ -1,0 +1,358 @@
+<!doctype html>
+<html lang="en" class="h-full">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Crave - Mayura Gardenia</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="/_sdk/element_sdk.js"></script>
+  <script src="/_sdk/data_sdk.js"></script>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&amp;family=Poppins:wght@300;400;500;600&amp;display=swap"
+    rel="stylesheet">
+  <style>
+    :root {
+      --color-gold: #D4A853;
+      --color-dark: #1A1A1A;
+      --color-cream: #FDF8F3;
+      --color-burgundy: #8B2635;
+      --color-text: #2D2D2D;
+    }
+
+    html,
+    body {
+      height: 100%;
+      margin: 0;
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+    }
+
+    .font-display {
+      font-family: 'Playfair Display', serif;
+    }
+
+    .gradient-gold {
+      background: linear-gradient(135deg, #D4A853 0%, #F0D78C 50%, #D4A853 100%);
+    }
+
+    .text-gold {
+      color: var(--color-gold);
+    }
+
+    .bg-dark {
+      background-color: var(--color-dark);
+    }
+
+    .bg-cream {
+      background-color: var(--color-cream);
+    }
+
+    .bg-burgundy {
+      background-color: var(--color-burgundy);
+    }
+
+    .border-gold {
+      border-color: var(--color-gold);
+    }
+
+    .hero-pattern {
+      background-image:
+        radial-gradient(circle at 20% 50%, rgba(212, 168, 83, 0.1) 0%, transparent 50%),
+        radial-gradient(circle at 80% 20%, rgba(139, 38, 53, 0.1) 0%, transparent 50%),
+        radial-gradient(circle at 40% 80%, rgba(212, 168, 83, 0.05) 0%, transparent 40%);
+    }
+
+    .nav-link {
+      position: relative;
+    }
+
+    .nav-link::after {
+      content: '';
+      position: absolute;
+      bottom: -4px;
+      left: 0;
+      width: 0;
+      height: 2px;
+      background: var(--color-gold);
+      transition: width 0.3s ease;
+    }
+
+    .nav-link:hover::after {
+      width: 100%;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #D4A853 0%, #C49B45 100%);
+      transition: all 0.3s ease;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 30px rgba(212, 168, 83, 0.4);
+    }
+
+    .toast {
+      animation: slideIn 0.3s ease, slideOut 0.3s ease 2.7s forwards;
+    }
+
+    @keyframes slideIn {
+      from {
+        transform: translateX(100%);
+        opacity: 0;
+      }
+      to {
+        transform: translateX(0);
+        opacity: 1;
+      }
+    }
+
+    @keyframes slideOut {
+      from {
+        transform: translateX(0);
+        opacity: 1;
+      }
+      to {
+        transform: translateX(100%);
+        opacity: 0;
+      }
+    }
+
+    .spinner {
+      border: 2px solid transparent;
+      border-top-color: currentColor;
+      border-radius: 50%;
+      width: 16px;
+      height: 16px;
+      animation: spin 0.8s linear infinite;
+      display: inline-block;
+    }
+
+    @keyframes spin {
+      to {
+        transform: rotate(360deg);
+      }
+    }
+
+    input:focus,
+    textarea:focus,
+    select:focus {
+      outline: none;
+      border-color: var(--color-gold);
+      box-shadow: 0 0 0 3px rgba(212, 168, 83, 0.2);
+    }
+  </style>
+  <style>
+    body {
+      box-sizing: border-box;
+    }
+  </style>
+</head>
+
+<body class="h-full bg-cream">
+  <div id="app" class="h-full overflow-auto">
+    <!-- Navigation -->
+    <nav class="fixed top-0 left-0 right-0 z-50 bg-dark border-b border-gold/20">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex items-center justify-between h-16 sm:h-20">
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 sm:w-12 sm:h-12 rounded-full gradient-gold flex items-center justify-center">
+              <span class="text-dark font-bold text-lg sm:text-xl">MG</span>
+            </div>
+            <div>
+              <h1 class="font-display text-white text-lg sm:text-xl font-semibold">Mayura Gardenia</h1>
+              <p class="text-gold text-xs hidden sm:block">Authentic South Indian Cuisine</p>
+            </div>
+          </div>
+          <div class="hidden md:flex items-center gap-8">
+            <a href="index.html" class="nav-link text-white hover:text-gold transition-colors">Home</a>
+            <a href="index.html#menu" class="nav-link text-white hover:text-gold transition-colors">Menu</a>
+            <a href="index.html#about" class="nav-link text-white hover:text-gold transition-colors">About</a>
+            <a href="index.html#reviews" class="nav-link text-white hover:text-gold transition-colors">Reviews</a>
+            <a href="index.html#contact" class="nav-link text-white hover:text-gold transition-colors">Contact</a>
+          </div>
+          <div class="flex items-center gap-3">
+            <a href="index.html" class="btn-primary px-4 py-2 sm:px-6 sm:py-2.5 rounded-full text-dark font-semibold text-sm">Back to Home</a>
+            <button id="mobile-menu-btn" class="md:hidden text-white p-2">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4  Asc 12h16M4 18h16" />
+              </svg>
+            </button>
+          </div>
+        </div>
+      </div>
+      <!-- Mobile Menu -->
+      <div id="mobile-menu" class="hidden md:hidden bg-dark border-t border-gold/20">
+        <div class="px-4 py-4 space-y-3">
+          <a href="index.html" class="block text-white hover:text-gold py-2">Home</a>
+          <a href="index.html#menu" class="block text-white hover:text-gold py-2">Menu</a>
+          <a href="index.html#about" class="block text-white hover:text-gold py-2">About</a>
+          <a href="index.html#reviews" class="block text-white hover:text-gold py-2">Reviews</a>
+          <a href="index.html#contact" class="block text-white hover:text-gold py-2">Contact</a>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Crave Hero -->
+    <section class="relative min-h-screen bg-dark hero-pattern flex items-center pt-20">
+      <div class="absolute inset-0 overflow-hidden">
+        <div class="absolute top-20 left-10 w-32 h-32 bg-gold/5 rounded-full blur-3xl"></div>
+        <div class="absolute bottom-20 right-10 w-48 h-48 bg-burgundy/10 rounded-full blur-3xl"></div>
+      </div>
+      <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-20 text-center relative z-10 text-white">
+        <span class="text-gold font-semibold uppercase tracking-widest text-sm mb-4 block">Chef Special Request</span>
+        <h1 class="font-display text-4xl sm:text-5xl lg:text-6xl font-bold leading-tight mb-6">
+          Tell Our Chefs What You <span class="text-gold">Crave</span>
+        </h1>
+        <p class="text-gray-300 text-xl mb-12 max-w-2xl mx-auto leading-relaxed">
+          Looking for something special not on the menu? Birthday dinner, anniversary, or family gathering?<br>
+          <span class="text-gold font-semibold">Our chefs will prepare it just for you.</span>
+        </p>
+      </div>
+    </section>
+
+    <!-- Crave Form Section -->
+    <section class="py-20 bg-cream">
+      <div class="max-w-2xl mx-auto px-6 lg:px-8">
+        <div class="bg-white rounded-3xl shadow-2xl p-8 sm:p-12">
+          <h2 class="font-display text-3xl font-bold text-dark mb-8 text-center">Send Your Crave Request</h2>
+          <form id="craveForm" class="space-y-6">
+            <div class="grid sm:grid-cols-2 gap-6">
+              <div>
+                <label class="block text-sm font-semibold text-gray-700 mb-2">Customer Name *</label>
+                <input type="text" required placeholder="John Doe"
+                  class="w-full border border-gray-300 rounded-xl px-4 py-3 focus:ring-2 focus:ring-gold outline-none transition" />
+              </div>
+              <div>
+                <label class="block text-sm font-semibold text-gray-700 mb-2">Phone Number *</label>
+                <input type="tel" required placeholder="+91 98765 43210"
+                  class="w-full border border-gray-300 rounded-xl px-4 py-3 focus:ring-2 focus:ring-gold outline-none transition" />
+              </div>
+            </div>
+            <div>
+              <label class="block text-sm font-semibold text-gray-700 mb-2">Occasion</label>
+              <select required
+                class="w-full border border-gray-300 rounded-xl px-4 py-3 focus:ring-2 focus:ring-gold outline-none transition">
+                <option value="">Select Occasion</option>
+                <option>Birthday</option>
+                <option>Wedding</option>
+                <option>Anniversary</option>
+                <option>Family Gathering</option>
+                <option>Corporate Event</option>
+                <option>Festival Celebration</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-sm font-semibold text-gray-700 mb-2">Your Craving / Special Instructions</label>
+              <textarea id="craveMessage" rows="6" maxlength="500" required
+                placeholder="Describe what dish you crave... (e.g., special biryani recipe, fusion dish, etc)"
+                class="w-full border border-gray-300 rounded-xl px-4 py-3 focus:ring-2 focus:ring-gold outline-none transition"></textarea>
+              <div class="text-right text-sm text-gray-400 mt-2">
+                <span id="charCounter">0</span>/500
+              </div>
+            </div>
+            <button type="submit"
+              class="w-full btn-primary py-4 rounded-xl text-dark font-semibold text-lg shadow-lg">
+              Send My Crave Request
+            </button>
+          </form>
+        </div>
+        <div class="text-center mt-12 text-gray-600">
+          <p class="text-lg">📞 Prefer to call? <a href="tel:+919393080555" class="text-gold font-semibold hover:underline">+91 93930 80555</a></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact Info -->
+    <section class="py-16 bg-dark">
+      <div class="max-w-4xl mx-auto px-6 lg:px-8 text-white text-center">
+        <h3 class="font-display text-2xl font-bold mb-6">Visit Us</h3>
+        <p class="mb-4"><strong>📍 Address:</strong> Hs. No. 20/1152, opp. Nehru Park, Co-operative Colony, Kadapa, Andhra Pradesh 516001</p>
+        <p><strong>🕒 Open:</strong> Daily 11:00 AM - 11:00 PM</p>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-dark py-12 border-t border-gold/20">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center text-gray-400 text-sm">
+          &amp;copy; 2024 Mayura Gardenia. All rights reserved. | Made with <span class="text-gold"><3</span> in Kadapa
+        </div>
+      </div>
+    </footer>
+
+    <!-- Toast Container -->
+    <div id="toast-container" class="fixed bottom-4 right-4 z-50 space-y-2"></div>
+  </div>
+
+  <script>
+    // Toast function
+    function showToast(message, type = 'success') {
+      const container = document.getElementById('toast-container');
+      const toast = document.createElement('div');
+      toast.className = `toast px-6 py-4 rounded-xl shadow-lg text-white font-medium ${
+        type === 'success' ? 'bg-green-600' : 'bg-red-600'
+      }`;
+      toast.textContent = message;
+      container.appendChild(toast);
+      setTimeout(() => toast.remove(), 3000);
+    }
+
+    // Mobile menu
+    document.getElementById('mobile-menu-btn').addEventListener('click', () => {
+      document.getElementById('mobile-menu').classList.toggle('hidden');
+    });
+
+    // Form counter
+    const textarea = document.getElementById('craveMessage');
+    const counter = document.getElementById('charCounter');
+    textarea.addEventListener('input', () => {
+      counter.textContent = textarea.value.length;
+    });
+
+    // Form submit
+    document.getElementById('craveForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+
+      const btn = e.target.querySelector('button[type="submit"]');
+      const originalText = btn.textContent;
+      btn.disabled = true;
+      btn.innerHTML = '<span class="spinner"></span> Sending...';
+
+      const craveData = {
+        customerName: e.target.querySelector('input[placeholder="John Doe"]').value,
+        phone: e.target.querySelector('input[placeholder="+91 98765 43210"]').value,
+        occasion: e.target.querySelector('select').value,
+        craveMessage: document.getElementById('craveMessage').value,
+      };
+
+      try {
+        const response = await fetch('http://localhost:5000/api/crave-requests', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+          },
+          body: JSON.stringify(craveData),
+        });
+
+        const result = await response.json();
+        if (result.success) {
+          showToast(result.message);
+          e.target.reset();
+          counter.textContent = '0';
+        } else {
+          showToast(result.message, 'error');
+        }
+      } catch (error) {
+        console.error('Error:', error);
+        showToast('Error connecting to server. Please check your connection.', 'error');
+      } finally {
+        btn.disabled = false;
+        btn.textContent = originalText;
+      }
+    });
+  </script>
+</body>
+</html>

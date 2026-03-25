@@ -1,0 +1,337 @@
+<!doctype html>
+<html lang="en" class="h-full">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mayura Gardenia - Book Table</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="/_sdk/element_sdk.js"></script>
+  <script src="/_sdk/data_sdk.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --color-gold: #D4A853;
+      --color-dark: #1A1A1A;
+      --color-cream: #FDF8F3;
+      --color-burgundy: #8B2635;
+      --color-text: #2D2D2D;
+    }
+
+    html, body {
+      height: 100%;
+      margin: 0;
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+    }
+
+    .font-display {
+      font-family: 'Playfair Display', serif;
+    }
+
+    .gradient-gold {
+      background: linear-gradient(135deg, #D4A853 0%, #F0D78C 50%, #D4A853 100%);
+    }
+
+    .text-gold {
+      color: var(--color-gold);
+    }
+
+    .bg-dark {
+      background-color: var(--color-dark);
+    }
+
+    .bg-cream {
+      background-color: var(--color-cream);
+    }
+
+    .bg-burgundy {
+      background-color: var(--color-burgundy);
+    }
+
+    .border-gold {
+      border-color: var(--color-gold);
+    }
+
+    .hero-pattern {
+      background-image: radial-gradient(circle at 20% 50%, rgba(212, 168, 83, 0.1) 0%, transparent 50%), radial-gradient(circle at 80% 20%, rgba(139, 38, 53, 0.1) 0%, transparent 50%), radial-gradient(circle at 40% 80%, rgba(212, 168, 83, 0.05) 0%, transparent 40%);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #D4A853 0%, #C49B45 100%);
+      transition: all 0.3s ease;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 30px rgba(212, 168, 83, 0.4);
+    }
+
+    .scroll-animate {
+      opacity: 0;
+      transform: translateY(30px);
+      animation: fadeInUp 0.6s ease forwards;
+    }
+
+    @keyframes fadeInUp {
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    input:focus, textarea:focus, select:focus {
+      outline: none;
+      border-color: var(--color-gold);
+      box-shadow: 0 0 0 3px rgba(212, 168, 83, 0.2);
+    }
+
+    .spinner {
+      border: 2px solid transparent;
+      border-top-color: currentColor;
+      border-radius: 50%;
+      width: 16px;
+      height: 16px;
+      animation: spin 0.8s linear infinite;
+      display: inline-block;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    .toast {
+      animation: slideIn 0.3s ease, slideOut 0.3s ease 2.7s forwards;
+    }
+
+    @keyframes slideIn {
+      from { transform: translateX(100%); opacity: 0; }
+      to { transform: translateX(0); opacity: 1; }
+    }
+
+    @keyframes slideOut {
+      from { transform: translateX(0); opacity: 1; }
+      to { transform: translateX(100%); opacity: 0; }
+    }
+  </style>
+</head>
+
+<body class="h-full bg-cream">
+  <div id="app" class="h-full overflow-auto">
+    <!-- Navigation -->
+    <nav class="fixed top-0 left-0 right-0 z-50 bg-dark border-b border-gold/20">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex items-center justify-between h-16 sm:h-20">
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 sm:w-12 sm:h-12 rounded-full gradient-gold flex items-center justify-center">
+              <span class="text-dark font-bold text-lg sm:text-xl">MG</span>
+            </div>
+            <div>
+              <h1 id="nav-title" class="font-display text-white text-lg sm:text-xl font-semibold">Mayura Gardenia</h1>
+              <p class="text-gold text-xs hidden sm:block">Authentic South Indian Cuisine</p>
+            </div>
+          </div>
+          <div class="hidden md:flex items-center gap-8">
+            <a href="index.html#home" class="text-white hover:text-gold transition-colors font-medium">Home</a>
+            <a href="index.html#menu" class="text-white hover:text-gold transition-colors font-medium">Menu</a>
+            <a href="index.html#about" class="text-white hover:text-gold transition-colors font-medium">About</a>
+            <a href="index.html#reviews" class="text-white hover:text-gold transition-colors font-medium">Reviews</a>
+            <a href="index.html#contact" class="text-white hover:text-gold transition-colors font-medium">Contact</a>
+          </div>
+          <div class="flex items-center gap-3">
+            <a href="book.html" class="btn-primary px-4 py-2 sm:px-6 sm:py-2.5 rounded-full text-dark font-semibold text-sm">Book Now</a>
+            <a href="crave.html" class="btn-primary px-4 py-2 sm:px-6 sm:py-2.5 rounded-full text-dark font-semibold text-sm">CRAVE</a>
+            <button id="mobile-menu-btn" class="md:hidden text-white p-2">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+              </svg>
+            </button>
+          </div>
+        </div>
+      </div>
+      <div id="mobile-menu" class="hidden md:hidden bg-dark border-t border-gold/20">
+        <div class="px-4 py-4 space-y-3">
+          <a href="index.html#home" class="block text-white hover:text-gold py-2">Home</a>
+          <a href="index.html#menu" class="block text-white hover:text-gold py-2">Menu</a>
+          <a href="index.html#about" class="block text-white hover:text-gold py-2">About</a>
+          <a href="index.html#reviews" class="block text-white hover:text-gold py-2">Reviews</a>
+          <a href="index.html#contact" class="block text-white hover:text-gold py-2">Contact</a>
+          <a href="book.html" class="block text-white hover:text-gold py-2 font-semibold">Book Now</a>
+          <a href="crave.html" class="block text-white hover:text-gold py-2 font-semibold">CRAVE</a>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Reservation Hero -->
+    <section class="relative min-h-screen bg-dark hero-pattern flex items-center pt-20">
+      <div class="absolute inset-0 overflow-hidden">
+        <div class="absolute top-20 left-10 w-32 h-32 bg-gold/5 rounded-full blur-3xl"></div>
+        <div class="absolute bottom-20 right-10 w-48 h-48 bg-burgundy/10 rounded-full blur-3xl"></div>
+      </div>
+      <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-20 relative z-10 text-center text-white scroll-animate">
+        <span class="text-gold font-medium uppercase tracking-wider text-lg">Reserve Your Table</span>
+        <h1 class="font-display text-4xl sm:text-5xl lg:text-6xl font-bold leading-tight mb-6 mt-4">Book Your Dining Experience</h1>
+        <p class="text-gray-300 text-xl sm:text-2xl mb-12 max-w-2xl mx-auto leading-relaxed">Whether it's a romantic dinner, family celebration, or business meeting, we're here to make it special.</p>
+        <div class="flex flex-col sm:flex-row gap-4 justify-center items-center max-w-2xl mx-auto">
+          <span class="text-gold text-lg font-medium">Instant confirmation • Private dining • Special occasions</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Reservation Form -->
+    <section class="py-20 sm:py-24 bg-cream">
+      <div class="max-w-2xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="bg-white rounded-3xl p-8 sm:p-12 shadow-2xl border border-gold/20 scroll-animate" style="animation-delay: 0.2s;">
+          <form id="reservation-form" class="space-y-6">
+            <h2 class="font-display text-3xl text-dark font-semibold text-center mb-8">Make a Reservation</h2>
+            <div>
+              <label for="res-name" class="block text-sm font-medium text-gray-700 mb-2">Full Name *</label>
+              <input type="text" id="res-name" required class="w-full px-4 py-3 rounded-xl border border-gray-300 focus:border-gold focus:ring-2 focus:ring-gold/20 text-lg" placeholder="John Doe">
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label for="res-email" class="block text-sm font-medium text-gray-700 mb-2">Email *</label>
+                <input type="email" id="res-email" required class="w-full px-4 py-3 rounded-xl border border-gray-300 focus:border-gold" placeholder="you@email.com">
+              </div>
+              <div>
+                <label for="res-phone" class="block text-sm font-medium text-gray-700 mb-2">Phone *</label>
+                <input type="tel" id="res-phone" required class="w-full px-4 py-3 rounded-xl border border-gray-300 focus:border-gold" placeholder="+91 98765 43210">
+              </div>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label for="res-date" class="block text-sm font-medium text-gray-700 mb-2">Date *</label>
+                <input type="date" id="res-date" required class="w-full px-4 py-3 rounded-xl border border-gray-300 focus:border-gold text-lg">
+              </div>
+              <div>
+                <label for="res-guests" class="block text-sm font-medium text-gray-700 mb-2">Guests *</label>
+                <select id="res-guests" required class="w-full px-4 py-3 rounded-xl border border-gray-300 focus:border-gold bg-white text-lg">
+                  <option value="">Select</option>
+                  <option value="1-2">1-2 people</option>
+                  <option value="3-4">3-4 people</option>
+                  <option value="5-6">5-6 people</option>
+                  <option value="7+">7+ people</option>
+                </select>
+              </div>
+            </div>
+            <div>
+              <label for="res-message" class="block text-sm font-medium text-gray-700 mb-2">Special Requests</label>
+              <textarea id="res-message" rows="4" class="w-full px-4 py-3 rounded-xl border border-gray-300 focus:border-gold resize-none" placeholder="Any special requirements or occasion details..."></textarea>
+            </div>
+            <button type="submit" id="reservation-btn" class="w-full btn-primary py-5 rounded-xl text-dark font-semibold text-xl">
+              <span id="reservation-btn-text">Reserve Table</span>
+            </button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-dark py-12 border-t border-gold/20">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid md:grid-cols-4 gap-8 mb-8">
+          <div class="md:col-span-2">
+            <div class="flex items-center gap-3 mb-4">
+              <div class="w-12 h-12 rounded-full gradient-gold flex items-center justify-center">
+                <span class="text-dark font-bold text-xl">MG</span>
+              </div>
+              <div>
+                <h4 class="font-display text-white text-xl font-semibold">Mayura Gardenia</h4>
+                <p class="text-gold">Authentic South Indian Cuisine</p>
+              </div>
+            </div>
+            <p class="text-gray-400 max-w-md">Experience the authentic flavors of South India. A culinary journey that celebrates tradition, taste, and togetherness.</p>
+          </div>
+          <div>
+            <h5 class="text-white font-semibold mb-4">Quick Links</h5>
+            <ul class="space-y-2">
+              <li><a href="index.html#menu" class="text-gray-400 hover:text-gold">Menu</a></li>
+              <li><a href="index.html#about" class="text-gray-400 hover:text-gold">About</a></li>
+              <li><a href="book.html" class="text-gray-400 hover:text-gold font-medium">Book Now</a></li>
+              <li><a href="index.html#contact" class="text-gray-400 hover:text-gold">Contact</a></li>
+            </ul>
+          </div>
+          <div>
+            <h5 class="text-white font-semibold mb-4">Contact</h5>
+            <div class="space-y-2 text-gray-400">
+              <p><strong>📍 Opp. Nehru Park</strong><br>Co-operative Colony, Kadapa<br>Andhra Pradesh 516001</p>
+              <p><strong>📞 +91 93930 80555</strong></p>
+              <p>Open Daily: 11 AM - 11 PM</p>
+            </div>
+          </div>
+        </div>
+        <div class="border-t border-white/10 pt-8 flex flex-col sm:flex-row justify-between items-center gap-4 text-gray-500 text-sm">
+          <p>© 2024 Mayura Gardenia. All rights reserved.</p>
+          <p>Made with ❤️ in Kadapa</p>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Toast Container -->
+    <div id="toast-container" class="fixed bottom-4 right-4 z-50 space-y-2"></div>
+  </div>
+
+  <script>
+    // Toast function
+    function showToast(message, type = 'success') {
+      const container = document.getElementById('toast-container');
+      const toast = document.createElement('div');
+      toast.className = `toast px-6 py-4 rounded-xl shadow-lg text-white font-medium ${type === 'success' ? 'bg-green-600' : 'bg-red-600'}`;
+      toast.textContent = message;
+      container.appendChild(toast);
+      setTimeout(() => toast.remove(), 3000);
+    }
+
+    // Mobile menu
+    document.getElementById('mobile-menu-btn').onclick = () => {
+      document.getElementById('mobile-menu').classList.toggle('hidden');
+    };
+
+    // Reservation form
+    document.getElementById('reservation-form').onsubmit = async (e) => {
+      e.preventDefault();
+      const btn = document.getElementById('reservation-btn');
+      const btnText = document.getElementById('reservation-btn-text');
+      btn.disabled = true;
+      btnText.innerHTML = '<span class="spinner"></span> Booking...';
+
+      const reservationData = {
+        name: document.getElementById('res-name').value,
+        email: document.getElementById('res-email').value,
+        phone: document.getElementById('res-phone').value,
+        date: document.getElementById('res-date').value,
+        guests: document.getElementById('res-guests').value,
+        specialRequests: document.getElementById('res-message').value,
+      };
+
+      try {
+        const response = await fetch('http://localhost:5000/api/reservations', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+          },
+          body: JSON.stringify(reservationData),
+        });
+
+        const result = await response.json();
+        if (result.success) {
+          showToast(result.message);
+          document.getElementById('reservation-form').reset();
+        } else {
+          showToast(result.message, 'error');
+        }
+      } catch (error) {
+        console.error('Error:', error);
+        showToast('Error connecting to server. Please check your connection.', 'error');
+      } finally {
+        btn.disabled = false;
+        btnText.textContent = 'Reserve Table';
+      }
+    };
+
+    // Set min date
+    document.getElementById('res-date').min = new Date().toISOString().split('T')[0];
+  </script>
+
